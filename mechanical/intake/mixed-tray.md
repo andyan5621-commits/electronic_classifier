@@ -2,6 +2,8 @@
 
 Use this branch of the design for the breadboard parts in IMG_1103–1107. The existing straight-lead hopper is a separate fixture for larger parts. Its 29 mm body gap and 40–48 mm spread between probe seats exceed the usable lead span of many parts in this batch. The curled tips also give an approaching shuttle edges to catch.
 
+Use the [printable camera target and bench protocol](tray-target.md) for a repeatable field and the [camera checks](camera-check.md) for rectification, whole-tray inspection and before/after lift comparison.
+
 ## What the sample establishes
 
 The ruler in IMG_1104 spans approximately 40 original-image pixels per millimetre. The isolated banded body on the right has a visible coloured area about 6.8 × 2.2 mm. These are projected dimensions from one example. The grid and ruler lie below the top of the parts. Tilt, lens distortion and shadows limit their use for machining tolerances.
@@ -27,6 +29,6 @@ python3 tools/tray-preview.py inbox/IMG_1104.png /tmp/tray-preview.jpg \
   --pixels-per-mm 40.1 --roi .02 .32 .98 .98 > /tmp/tray-preview.json
 ```
 
-The ROI gives the left, top, right and bottom edges as fractions of the frame. The locator joins nearby teal or blue pixels across narrow colour bands and filters the coloured areas by projected size. It found 13 candidates in that close-up region and 49 in the overview region (23.1 px/mm, ROI .04 .05 .81 .91). The isolated right-hand resistor in the close-up produced one box. At the left, touching bodies can disappear into a single region. Individual colour bands can also split into multiple boxes. Dark, glass and yellow packages need additional detectors.
+The ROI gives the left, top, right and bottom edges as fractions of the frame. The locator joins nearby teal or blue pixels across narrow colour bands and filters the coloured areas by projected size. It found 13 candidates in that close-up region and 49 in the overview region (23.1 px/mm, ROI .04 .05 .81 .91). The isolated right-hand resistor in the close-up produced one box. The locator also marks one review region in the close-up and two in the overview with dashed purple rectangles. The close-up review region covers the touching pair at the left. It remains a single unresolved group. Individual colour bands can also split into multiple boxes. Dark, glass and yellow packages need additional detectors.
 
 The boxes mark visible coloured regions. They provide no clearance, pickup, identity or electrical-test authorization. This offline experiment issues no motion commands.

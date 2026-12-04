@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm"
+     viewBox="0 0 210 297" role="img" aria-labelledby="title desc">
+  <title id="title">Mixed-tray observation field</title>
+  <desc id="desc">A4 portrait target with a blank 160 by 200 mm field at page position 25, 48 mm. Four 6 mm black discs mark the camera registration points outside the field. Two 100 mm bars check the print scale.</desc>
+  <style>
+    text { font-family: Arial, sans-serif; font-size: 3px; fill: #000 }
+    .title { font-size: 6px; font-weight: bold }
+    .label { font-weight: bold }
+    .center { text-anchor: middle }
+    .end { text-anchor: end }
+    .rule { fill: none; stroke: #000; stroke-width: .25 }
+  </style>
+
+  <rect width="210" height="297" fill="#fff"/>
+  <rect id="observation-field" x="25" y="48" width="160" height="200" fill="#fff"/>
+
+  <text x="17" y="17" class="title">Mixed-tray observation field</text>
+  <text x="17" y="24">A4 portrait · Matte white paper · Print at 100% (Actual Size). Turn off page fitting.</text>
+  <text x="17" y="30">160 × 200 mm · Origin at the upper-left field corner · +X right · +Y down</text>
+
+  <!-- Detached ticks align to the field edges without marking the field. -->
+  <path id="field-corner-ticks" class="rule"
+        d="M19 48H23 M25 42V46 M187 48H191 M185 42V46
+           M19 248H23 M25 250V254 M187 248H191 M185 250V254"/>
+
+  <g id="fiducials" fill="#000">
+    <circle id="fiducial-tl" cx="17" cy="40" r="3"/>
+    <circle id="fiducial-tr" cx="193" cy="40" r="3"/>
+    <circle id="fiducial-br" cx="193" cy="256" r="3"/>
+    <circle id="fiducial-bl" cx="17" cy="256" r="3"/>
+  </g>
+  <g class="label">
+    <text x="27" y="41">TL</text>
+    <text x="183" y="41" class="end">TR</text>
+    <text x="183" y="257" class="end">BR</text>
+    <text x="27" y="257">BL</text>
+  </g>
+
+  <path id="scale-check-x" class="rule" d="M55 278H155 M55 276V280 M155 276V280"/>
+  <text x="105" y="274" class="center label">X · 100 mm</text>
+  <path id="scale-check-y" class="rule" d="M9 98V198 M7 98H11 M7 198H11"/>
+  <text transform="translate(15 148) rotate(-90)" class="center label">Y · 100 mm</text>
+  <text x="105" y="287" class="center">Measure between end-tick centres on both axes. Each must read 100 ± 0.25 mm.</text>
+</svg>
