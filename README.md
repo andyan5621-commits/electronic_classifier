@@ -110,3 +110,25 @@ The suite covers independent ADC fixtures for all six boxes, noisy and invalid m
 The prototype firmware compiled and linked for the ATmega328P with the Arduino AVR core and Servo library. Run the repeatable controller simulation with `npm run test:firmware` and a C++17 compiler. The runner detects the standard Windows MSYS2 UCRT64 compiler on this machine and otherwise uses `g++` on PATH. Set `CXX` to select another compiler. The scenarios cover isolated probe measurements, full sorting, a delayed feed, a stalled lift, selector error and a wrong exit.
 
 In that integration check, the controller code ran against simulated ADC inputs, position switches, and beam detectors. The JavaScript classifier returned a route for each measurement. All six target values and the review case reached their expected virtual exits, and a wrong-exit pulse triggered a fault.
+
+## Reproduce a release
+
+The private repository tracks implementation history on `main`. Annotated `v*` tags identify tested prototype milestones. See the [release notes](CHANGELOG.md) for the included capabilities and outstanding physical checks. The `inbox/` directory, local login, pinned conversation and imported photos belong to the operator.
+
+For a new installation, clone the repository, check out the desired tag, then run these commands from its root in a Linux or WSL shell with Docker Compose and Git available.
+
+```sh
+docker compose build
+sh container/manage.sh seed
+sh container/manage.sh shell
+```
+
+The seed command copies the committed snapshot into an empty Docker volume. It refuses to overwrite an existing workspace. The shell opens in `/workspace`. A development clone that needs to commit and push can instead use `git clone` inside a fresh volume with the operator's GitHub credentials. On the existing BenchSort machine the volume already contains that working repository.
+
+For the full local verification run, install Node.js 20+, a C++17 compiler, Python 3 and ImageMagick 6 with `convert` and `identify`. The test suites use synthetic inputs and run without a GitHub runner, camera or controller.
+
+```sh
+npm test
+npm run test:firmware
+python3 -m unittest discover -s test -p 'test_*.py'
+```
