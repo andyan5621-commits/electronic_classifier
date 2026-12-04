@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 297 210" role="img" aria-labelledby="title desc">
+  <title id="title">Feeder floor and shuttle, actual-size fabrication drawing</title>
+  <desc id="desc">Stationary floor plate and release window, moving shuttle and single-part pocket, side section and lead-rail adjustment for the axial sorter.</desc>
+  <style>
+    text { font-family: Arial, sans-serif; fill: #14283b; font-size: 2.85px; paint-order: stroke; stroke: #fff; stroke-width: .8px; stroke-linejoin: round }
+    .title { font-size: 7px; font-weight: bold }
+    .heading { font-size: 3.65px; font-weight: bold }
+    .small { font-size: 2.55px }
+    .center { text-anchor: middle }
+    .cut { fill: none; stroke: #162e41; stroke-width: .35 }
+    .edge { fill: none; stroke: #162e41; stroke-width: .28 }
+    .ref { fill: none; stroke: #406482; stroke-width: .23; stroke-dasharray: 1.4 1 }
+    .dim { fill: none; stroke: #406482; stroke-width: .23 }
+    .guide { fill: #e7eef4; stroke: #406482; stroke-width: .23 }
+    .rule { stroke: #b6c8d6; stroke-width: .27 }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 5 5" refX="4.6" refY="2.5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+      <path d="M0 0 5 2.5 0 5Z" fill="#406482"/>
+    </marker>
+  </defs>
+  <rect width="297" height="210" fill="#fff"/>
+  <text x="12" y="17" class="title">Feeder floor and shuttle</text>
+  <text x="12" y="23">A4 landscape · Millimetres · 1:1 · Print at actual size and measure the scale bar</text>
+  <path class="rule" d="M12 27H285"/>
+
+  <text x="20" y="33" class="heading">Stationary floor · top</text>
+  <g transform="translate(66 81)">
+    <rect id="floor-outline" class="cut" x="-46" y="-45" width="92" height="93"/>
+    <rect id="release-window" class="cut" x="-33" y="22" width="66" height="16" rx=".5"/>
+    <path class="ref" d="M-38.2-43V46M38.2-43V46M0-43V46"/>
+    <rect id="load-reference" class="ref" x="-31.5" y="-6.5" width="63" height="13"/>
+    <path class="dim" d="M-33 38v5m66-5v5M-33 42h66" marker-end="url(#arrow)"/>
+    <path class="dim" d="M33 42H-33" marker-end="url(#arrow)"/>
+    <text x="0" y="47" class="center small">66 clear</text>
+    <path class="dim" d="M33 22h7m-7 16h7m-1-16v16" marker-end="url(#arrow)"/>
+    <path class="dim" d="M39 38V22" marker-end="url(#arrow)"/>
+    <text x="44" y="30" class="center small" transform="rotate(-90 44 30)">16 clear</text>
+    <path class="dim" d="M-40 0v30" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <text x="-42" y="15" class="center small" transform="rotate(-90 -42 15)">30 stroke</text>
+    <path class="dim" d="M-42 0h8M-42 30h8"/>
+    <text x="0" y="-31" class="center heading">SOLID FLOOR</text>
+    <text x="0" y="-25" class="center small">92 × 93 blank · 3–4 thick</text>
+    <text x="0" y="1" class="center small">LOAD · X0 Y0</text>
+    <text x="0" y="31" class="center small">CUT THROUGH · Y+30</text>
+  </g>
+  <text x="20" y="136" class="small">Dashed guides sit 38.2 from X0 on both sides.</text>
+
+  <text x="123" y="33" class="heading">Moving shuttle · top</text>
+  <g transform="translate(161 86)">
+    <rect id="shuttle-outline" class="cut" x="-38" y="-40.5" width="76" height="53"/>
+    <rect id="moving-pocket" class="cut" x="-31.5" y="-6.5" width="63" height="13" rx=".5"/>
+    <path class="ref" d="M0-39V11"/>
+    <circle cx="33.5" cy="-24" r="1.7" class="ref"/>
+    <path class="dim" d="M33.5-24h12"/>
+    <path class="dim" d="M-31.5 6.5v13m63-13v13m-63-1h63" marker-end="url(#arrow)"/>
+    <path class="dim" d="M31.5 18.5h-63" marker-end="url(#arrow)"/>
+    <text x="0" y="23" class="center small">63 clear across leads</text>
+    <path class="dim" d="M-31.5-6.5h-11m11 13h-11m1-13v13" marker-end="url(#arrow)"/>
+    <path class="dim" d="M-41.5 6.5v-13" marker-end="url(#arrow)"/>
+    <text x="-44" y="0" class="center small" transform="rotate(-90 -44 0)">13 clear</text>
+    <text x="0" y="-30" class="center small">76 × 53 blank · 11.0 thick</text>
+    <text x="0" y="-17" class="center heading">QUEUE COVER</text>
+    <text x="0" y="1" class="center small">CUT THROUGH · X0 Y0</text>
+  </g>
+  <path class="dim" d="M161 112v10" marker-end="url(#arrow)"/>
+  <text x="165" y="119" class="small">+Y · downhill and eject</text>
+  <path class="dim" d="M207 62h4"/>
+
+  <text x="213" y="33" class="heading">Set the two positions</text>
+  <text x="213" y="41">Home · align both X0 and Y0 datums.</text>
+  <text x="213" y="46">Eject · shift the moving plate +30 along Y.</text>
+  <text x="213" y="51">Aim for ±0.5 repeatability at each end.</text>
+  <text x="213" y="63">Side lug · transfer hardware holes in place.</text>
+  <text x="213" y="68">D9 servo drives a rod parallel to travel.</text>
+  <text x="213" y="73">Use a spring to pull toward home.</text>
+  <text x="213" y="78">Set A2 NO switch on the external lug.</text>
+  <text x="213" y="83">Trigger just before the home travel stop.</text>
+  <text x="213" y="94" class="heading">Fit before drilling</text>
+  <text x="213" y="101">0.15–0.25 side play per sliding edge.</text>
+  <text x="213" y="106">Keep 0.15–0.30 under the shuttle.</text>
+  <text x="213" y="111">Pocket and release sizes ±0.2.</text>
+  <text x="213" y="116">Remove burrs and smooth entry edges.</text>
+  <text x="213" y="125" class="small">Solid outlines transfer to stock. Dashed lines</text>
+  <text x="213" y="129" class="small">and open circles mark setup positions.</text>
+
+  <path class="rule" d="M12 141H285"/>
+  <text x="20" y="148" class="heading">Home · centre section looking across the leads</text>
+  <g transform="translate(72 181)">
+    <path class="edge" d="M-45 0h67m16 0h10M-45 3.5h67m16 0h10M22 0v3.5m16-3.5v3.5"/>
+    <path class="guide" d="M-40.5-.25h34v-11h-34ZM6.5-.25h6v-11h-6Z"/>
+    <path class="edge" d="M6.5-12l2-2h34v2Z"/>
+    <path class="ref" d="M-28-22 0-14.5M0-22V3.5M30-18V5"/>
+    <circle cx="0" cy="-5.75" r="5.75" class="edge"/>
+    <path class="dim" d="M16 0v-12" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <text x="18.5" y="-5" class="small">12.0</text>
+    <text x="-38" y="-24" class="small">15° starting ramp</text>
+    <text x="-31" y="-4.1" class="small">SHUTTLE</text>
+    <text x="18" y="-15.5" class="small">STRIPPER ROOF</text>
+    <text x="-16" y="8.5" class="small">LOAD</text>
+    <text x="24" y="8.5" class="small">DROP</text>
+    <path class="dim" d="M-3 7h3m22 0h-3"/>
+  </g>
+  <text x="20" y="195" class="small">Lead rails end over Y0. Set the roof underside 12.0 ±0.2 above the floor.</text>
+
+  <text x="137" y="148" class="heading">Cross-lead rail setup</text>
+  <g transform="translate(190 169)">
+    <path class="ref" d="M0-15v25M-31.5-11v20M31.5-11v20"/>
+    <rect x="-31.5" y="-4" width="17" height="4" class="guide"/>
+    <rect x="14.5" y="-4" width="17" height="4" class="guide"/>
+    <path class="edge" d="M-30-4.5h16M14-4.5h16"/>
+    <rect x="-23.5" y="-10.25" width="9" height="3.5" rx="1.75" class="edge"/>
+    <rect x="14.5" y="-10.25" width="9" height="3.5" rx="1.75" class="edge"/>
+    <path class="dim" d="M-14.5 0v5m29-5v5M-14.5 4h29" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <text x="0" y="9" class="center small">29 nominal inner gap</text>
+    <text x="0" y="16" class="center small">Slide both rails outward as needed.</text>
+  </g>
+
+  <text x="235" y="148" class="heading">Verify print</text>
+  <path id="scale-bar" class="edge" d="M235 159H285M235 157v4m10-4v4m10-4v4m10-4v4m10-4v4m10-4v4"/>
+  <text x="235" y="165" class="small">0</text>
+  <text x="285" y="165" text-anchor="end" class="small">50 mm</text>
+  <rect id="scale-square" x="259" y="170" width="20" height="20" class="edge"/>
+  <text x="269" y="181" class="center small">20 × 20</text>
+  <text x="285" y="198" text-anchor="end" class="small">FEEDER · SHEET 1 OF 2</text>
+</svg>

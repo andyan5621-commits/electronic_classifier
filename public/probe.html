@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BenchSort | Probe check</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/probe.css">
+  <script type="module" src="/probe.js"></script>
+</head>
+<body>
+  <header class="site-header"><div class="page-width header-content">
+    <span class="wordmark">BenchSort.</span><a class="button button-outline" href="/">Sorting dashboard</a>
+  </div></header>
+  <main class="page-width">
+    <div class="page-intro"><div><h1>Probe check</h1>
+      <p>Measure a known part before assembling the feeder.</p>
+    </div></div>
+    <section class="panel probe-panel" aria-labelledby="sample-title">
+      <h2 id="sample-title">Reference measurement</h2>
+      <p>Connect the wired Uno probe by USB with actuator power off. Clip one isolated resistor or discharged, unpolarized capacitor rated for at least 5 V between TEST and ground. Keep it clipped until the reading returns.</p>
+      <form id="sample-form">
+        <div class="probe-fields">
+          <label>Reference value (optional)<input id="reference" type="number" step="any" min="0" placeholder="Meter reading"></label>
+          <label>Reference unit<select id="unit"><option value="kΩ">kΩ</option><option value="Ω">Ω</option><option value="nF">nF</option><option value="µF">µF</option></select></label>
+        </div>
+        <button id="measure" type="submit" class="button button-primary">Measure over USB</button>
+        <button id="forget-port" type="button" class="button button-text" hidden>Change device</button>
+      </form>
+      <p id="probe-status" role="status">Ready for one measurement.</p>
+    </section>
+    <section class="panel probe-panel" aria-labelledby="history-title">
+      <div class="panel-header"><h2 id="history-title">Readings</h2><button id="save" class="button button-outline" type="button" disabled>Save readings</button></div>
+      <p id="empty">Measured values and their differences from your references will appear here.</p>
+      <div class="probe-table" hidden id="results"><table><thead><tr>
+        <th>Part</th><th>Measured</th><th>Reference</th><th>Difference</th>
+      </tr></thead><tbody id="readings"></tbody></table></div>
+    </section>
+  </main>
+</body>
+</html>

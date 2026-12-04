@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 297 210" role="img" aria-labelledby="title desc">
+  <title id="title">Rotating chute orienter and pivot fabrication patterns</title>
+  <desc id="desc">Actual-size flat panels of the tapered outlet head, adapter flange holes, and the 608 bearing drill pattern.</desc>
+  <style>
+    text { font-family: Arial, sans-serif; font-size: 2.85px; fill: #14283b; paint-order: stroke; stroke: #fff; stroke-width: .8px; stroke-linejoin: round }
+    .title { font-size: 6.4px; font-weight: bold }
+    .heading { font-size: 3.65px; font-weight: bold }
+    .small { font-size: 2.55px }
+    .center { text-anchor: middle }
+    .cut { fill: none; stroke: #14283b; stroke-width: .34 }
+    .ref { fill: none; stroke: #406482; stroke-width: .25; stroke-dasharray: 1.4 1 }
+    .rule { stroke: #b6c8d6; stroke-width: .27 }
+  </style>
+  <rect width="297" height="210" fill="#fff"/>
+  <text x="12" y="15" class="title">Orienter and pivot mounts</text>
+  <text x="12" y="21">A4 landscape · Millimetres · 1:1 · Patterns show the inner faces of the orienter</text>
+
+  <g transform="translate(53 34)">
+    <path id="inboard-panel" class="cut" d="M-37 0H37L33 62.6598H-33Z"/>
+    <path class="ref" d="M0 0v62.6598"/>
+    <text x="0" y="12" class="heading center">Inboard face · one</text>
+    <text x="0" y="19" class="small center">Top meets slope at Y+285.</text>
+    <text x="0" y="58" class="small center">Bottom at Y+331.5.</text>
+  </g>
+  <g transform="translate(143 34)">
+    <path id="outboard-panel" class="cut" d="M-37 0H37L33 44.7689H-33Z"/>
+    <path class="ref" d="M0 0v44.7689"/>
+    <text x="0" y="12" class="heading center">Outboard face · one</text>
+    <text x="0" y="19" class="small center">Top at Y+360.</text>
+    <text x="0" y="40" class="small center">Bottom at Y+344.5.</text>
+  </g>
+  <g transform="translate(234 34)">
+    <path id="side-panel" class="cut" d="M-37.5 0H37.5L22 42.19H9Z"/>
+    <text x="0" y="12" class="heading center">Side face · two mirrored</text>
+    <text x="0" y="19" class="small center">Top is 75 long.</text>
+    <text x="13" y="33" class="small center">Bottom is 13 long.</text>
+  </g>
+  <text x="190" y="89" class="small">Use external tabs or angle blocks to join.</text>
+  <text x="190" y="94" class="small">Keep the inside surfaces smooth and flush.</text>
+  <path class="rule" d="M12 102H285"/>
+
+  <text x="14" y="112" class="heading">Outlet yoke · two side straps</text>
+  <g transform="translate(56 143)">
+    <rect id="inboard-strap" class="cut" x="-41" y="-17" width="82" height="8"/>
+    <rect id="outboard-strap" class="cut" x="-41" y="9" width="82" height="8"/>
+    <rect id="outlet-opening" class="ref" x="-33" y="-6.5" width="66" height="13"/>
+    <path class="ref" d="M0-19v38M-43 0h86"/>
+    <g id="outlet-holes" class="cut">
+      <circle cx="-23" cy="-12.1" r="1.75"/>
+      <circle cx="23" cy="-12.1" r="1.75"/>
+      <circle cx="-23" cy="12.1" r="1.75"/>
+      <circle cx="23" cy="12.1" r="1.75"/>
+    </g>
+    <text x="0" y="1" class="center small">66 × 13 clear</text>
+  </g>
+  <text x="14" y="172" class="small">Four Ø3.5 holes at X ±23, Y ±12.1.</text>
+  <text x="14" y="177" class="small">Match the printed outlet flange.</text>
+  <text x="14" y="182" class="small">Fit screw heads flush beneath the flange.</text>
+
+  <text x="113" y="112" class="heading">Bearing plate · 48 × 48</text>
+  <g transform="translate(138 144)">
+    <rect id="bearing-plate" class="cut" x="-24" y="-24" width="48" height="48"/>
+    <circle id="bearing-bore" class="cut" cx="0" cy="0" r="11"/>
+    <circle id="retainer-bore" class="ref" cx="0" cy="0" r="5"/>
+    <path class="ref" d="M0-22v44M-22 0h44"/>
+    <g id="bearing-bolts" class="cut">
+      <circle cx="-17" cy="-17" r="2.25"/>
+      <circle cx="17" cy="-17" r="2.25"/>
+      <circle cx="-17" cy="17" r="2.25"/>
+      <circle cx="17" cy="17" r="2.25"/>
+    </g>
+  </g>
+  <text x="113" y="174" class="small">Ø22 on bearing carriers.</text>
+  <text x="113" y="179" class="small">Ø10 on keeper plates.</text>
+  <text x="113" y="184" class="small">Four Ø4.5 shared bolt holes.</text>
+
+  <text x="194" y="112" class="heading">Orienter assembly datums</text>
+  <text x="194" y="121">Top rim Z140 · 74 across and 75 radial.</text>
+  <text x="194" y="126">Bottom rim Z98 · 66 across and 13 radial.</text>
+  <text x="194" y="131">Bottom on the outlet top, centred at Y+338.</text>
+  <text x="194" y="136">Outlet bottom Z73 · beam below at Z55.</text>
+  <text x="194" y="148" class="heading">Verify print</text>
+  <path id="scale-bar" class="cut" d="M232 159H282M232 157v4m10-4v4m10-4v4m10-4v4m10-4v4m10-4v4"/>
+  <text x="232" y="166" class="small">0</text>
+  <text x="282" y="166" class="small" text-anchor="end">50 mm</text>
+  <rect id="scale-square" class="cut" x="259" y="173" width="20" height="20"/>
+  <text x="269" y="184" class="center small">20 × 20</text>
+  <text x="285" y="202" class="small" text-anchor="end">SELECTOR · SHEET 2 OF 2</text>
+</svg>

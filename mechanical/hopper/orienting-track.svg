@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 297 210" role="img" aria-labelledby="title description">
+  <title id="title">Axial orienting track, actual-size cuts</title>
+  <desc id="description">Two lead rails with a wide entry gap and a narrower exit, rail slots, side guide strip and reference positions for the hopper sensors and shuttle.</desc>
+  <style>
+    text{font:3.3px Arial,sans-serif;fill:#162c3c}.title{font:bold 7px Arial,sans-serif}.head{font:bold 4px Arial,sans-serif}.tiny{font-size:2.8px}.cut{fill:none;stroke:#182b38;stroke-width:.35}.ref{fill:none;stroke:#42677f;stroke-width:.25;stroke-dasharray:1.6 1}.scale{fill:none;stroke:#182b38;stroke-width:.4}
+  </style>
+  <rect width="297" height="210" fill="#fff"/>
+  <text x="12" y="16" class="title">Orienting track</text>
+  <text x="12" y="23">A4 landscape · Millimetres · Print at actual size</text>
+  <text x="17" y="37" class="head">Paired lead rails · cut from smooth 1 mm sheet</text>
+  <g transform="translate(18 77)">
+    <path id="left-rail" class="cut" d="M0-31.5H134.6V-16H64.6L44.6-21H0Z"/>
+    <path id="right-rail" class="cut" d="M0 31.5H134.6V16H64.6L44.6 21H0Z"/>
+    <g class="cut">
+      <rect x="13.3" y="-30" width="3.4" height="6" rx="1.7"/><rect x="50.3" y="-30" width="3.4" height="6" rx="1.7"/><rect x="96.3" y="-30" width="3.4" height="6" rx="1.7"/><rect x="122.3" y="-30" width="3.4" height="6" rx="1.7"/>
+      <rect x="13.3" y="24" width="3.4" height="6" rx="1.7"/><rect x="50.3" y="24" width="3.4" height="6" rx="1.7"/><rect x="96.3" y="24" width="3.4" height="6" rx="1.7"/><rect x="122.3" y="24" width="3.4" height="6" rx="1.7"/>
+    </g>
+    <path class="ref" d="M0 0H142M60-20V20M118-18V18M124-18V18M134.6-34V34"/>
+    <text x="3" y="-8">42 mm entry gap</text>
+    <text x="73" y="-8">32 mm tail gap</text>
+    <text x="3" y="12">Rejects fall between rails</text>
+    <text x="66" y="12">Feed downhill →</text>
+  </g>
+  <text x="167" y="37" class="head">Set up in three axes</text>
+  <text x="167" y="47">At 15°, the 134.6 mm rails project 130.0 mm.</text>
+  <text x="167" y="54">Entry at Y−130, Z49.3.</text>
+  <text x="167" y="61">Shuttle lip at Y0, Z14.5.</text>
+  <text x="167" y="72">Adjust the tail gap and put guide faces at X±31.5.</text>
+  <text x="167" y="79">Brush across the track at 60 mm from entry.</text>
+  <text x="167" y="86">Set the HC165 throat beam 118 mm from entry.</text>
+  <text x="167" y="93">Place matched removable shims at 124 mm.</text>
+  <text x="167" y="100">Keep hardware below the lead-bearing surfaces.</text>
+  <text x="167" y="107">Use a smooth radius at the final rail edge.</text>
+
+  <text x="17" y="123" class="head">Lead-tip guide strip · cut two</text>
+  <rect id="guide-strip" class="cut" x="18" y="130" width="134.6" height="16"/>
+  <path class="ref" d="M18 146h134.6"/>
+  <text x="20" y="153" class="tiny">Lower edge level with rail. Fasten the strip to the outside of its supports.</text>
+
+  <g transform="translate(206 137)">
+    <text x="-38" y="-12" class="head">Tail section · setup only</text>
+    <path class="cut" d="M-31.5-9v9h15.5m32 0h15.5v-9"/>
+    <path class="ref" d="M-38-2.5H38M0-11v20"/>
+    <ellipse cx="0" cy="0" rx="12" ry="5.75" class="ref"/>
+    <text x="-29" y="12" class="tiny">Beam 2.5 below rail surface</text>
+    <text x="-29" y="18" class="tiny">Keep return path open under the leads</text>
+  </g>
+  <path class="scale" d="M18 188v4m0-2h50m0-2v4"/><text x="18" y="198">50 mm scale check</text>
+  <rect x="256" y="172" width="20" height="20" class="scale"/><text x="253" y="198">20 × 20 mm</text>
+</svg>

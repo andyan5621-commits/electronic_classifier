@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 297 210" role="img" aria-labelledby="title description">
+  <title id="title">Bulk loading and collector trays, actual-size blanks</title>
+  <desc id="description">Foldable lateral loading tray and collector lane for axial components at the foot of the cleated lift.</desc>
+  <style>
+    text{font:3.05px Arial,sans-serif;fill:#162c3c}.title{font:bold 7px Arial,sans-serif}.head{font:bold 4px Arial,sans-serif}.tiny{font-size:2.7px}.cut{fill:none;stroke:#182b38;stroke-width:.35}.fold{fill:none;stroke:#42677f;stroke-width:.3;stroke-dasharray:1.6 1}.scale{fill:none;stroke:#182b38;stroke-width:.4}
+  </style>
+  <rect width="297" height="210" fill="#fff"/>
+  <text x="12" y="16" class="title">Bulk loading and collector trays</text>
+  <text x="12" y="23">A4 landscape · Millimetres · Print at actual size · Fold dashed lines up</text>
+  <g transform="translate(13 35)">
+    <rect id="inlet-blank" class="cut" width="117" height="144"/>
+    <path id="inlet-folds" class="fold" d="M0 20H117M0 124H117"/>
+    <text x="7" y="13">20 mm wall</text>
+    <text x="7" y="31" class="head">Bulk inlet ramp</text>
+    <text x="7" y="42">117 × 104 mm floor</text>
+    <text x="7" y="52">High side sits at machine X−35.</text>
+    <text x="7" y="60">Low side feeds the collector at X+75.</text>
+    <text x="7" y="72">Pour and return enter in this region.</text>
+    <text x="7" y="92">Downhill +X →</text>
+    <text x="7" y="112">Add a separate wall across the high edge.</text>
+    <text x="7" y="137">20 mm wall</text>
+  </g>
+  <g transform="translate(156 35)">
+    <path id="collector-blank" class="cut" d="M0 20H104V0H114V114H0Z"/>
+    <path id="collector-folds" class="fold" d="M0 94H114m-10-74h10"/>
+    <text x="7" y="31" class="head">Lift-foot collector</text>
+    <text x="7" y="42">114 × 74 mm floor · 20 mm walls</text>
+    <text x="7" y="51">Keep the long upper edge open for the inlet ramp.</text>
+    <text x="7" y="62">Tilt downward toward the lift. Bridge the seam flush.</text>
+    <text x="7" y="73">Add a back fence along the left edge.</text>
+    <text x="7" y="84">Downhill +Y toward belt →</text>
+    <text x="7" y="107">20 mm wall opposite inlet</text>
+  </g>
+  <text x="156" y="158" class="tiny">Use 0.8–1.2 mm smooth, foldable sheet. Round cut edges.</text>
+  <text x="156" y="165" class="tiny">Make extra guards outside the folded walls.</text>
+  <path class="scale" d="M18 189v4m0-2h50m0-2v4"/><text x="18" y="199">50 mm scale check</text>
+  <rect x="251" y="171" width="20" height="20" class="scale"/><text x="248" y="199">20 × 20 mm</text>
+</svg>

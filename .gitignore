@@ -1,0 +1,8 @@
+/inbox/
+/CONVERSATION.md
+/.benchsort-session
+.env
+.env.*
+node_modules/
+__pycache__/
+*.pyc

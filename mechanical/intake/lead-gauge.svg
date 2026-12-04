@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="297mm" height="210mm" viewBox="0 0 297 210" role="img" aria-labelledby="title desc">
+  <title id="title">Two-lead parts bench worksheet</title>
+  <desc id="desc">Actual-size A4 landscape worksheet for measuring as-received bent axial and radial parts. Includes an 80 mm pitch ruler, two 0.5 mm grids, a two-axis scale check and a sample log.</desc>
+  <style>
+    text { font-family: Arial, sans-serif; font-size: 2.85px; fill: #171717 }
+    .title { font-size: 6.4px; font-weight: bold }
+    .heading { font-size: 3.65px; font-weight: bold }
+    .small { font-size: 2.55px }
+    .center { text-anchor: middle }
+    .end { text-anchor: end }
+    .rule { fill: none; stroke: #777; stroke-width: .2 }
+    .half-grid { fill: none; stroke: #b6b6b6; stroke-width: .09 }
+    .one-grid { fill: none; stroke: #999; stroke-width: .1 }
+    .five-grid { fill: none; stroke: #767676; stroke-width: .15 }
+    .ten-grid { fill: none; stroke: #595959; stroke-width: .19 }
+    .datum { fill: none; stroke: #252525; stroke-width: .28; stroke-dasharray: 1.4 .6 }
+    .tick { fill: none; stroke: #242424; stroke-width: .17 }
+    .scale { fill: none; stroke: #171717; stroke-width: .28 }
+  </style>
+
+  <defs>
+    <path id="pitch-ticks-5mm" class="tick"
+          d="M0 0v-4 M.5 0v-1.2 M1 0v-2.4 M1.5 0v-1.2 M2 0v-2.4 M2.5 0v-1.2 M3 0v-2.4 M3.5 0v-1.2 M4 0v-2.4 M4.5 0v-1.2"/>
+    <pattern id="grid-tile" width="10" height="10" patternUnits="userSpaceOnUse">
+      <path class="half-grid"
+            d="M.5 0v10 M1.5 0v10 M2.5 0v10 M3.5 0v10 M4.5 0v10 M5.5 0v10 M6.5 0v10 M7.5 0v10 M8.5 0v10 M9.5 0v10
+               M0 .5h10 M0 1.5h10 M0 2.5h10 M0 3.5h10 M0 4.5h10 M0 5.5h10 M0 6.5h10 M0 7.5h10 M0 8.5h10 M0 9.5h10"/>
+      <path class="one-grid"
+            d="M1 0v10 M2 0v10 M3 0v10 M4 0v10 M6 0v10 M7 0v10 M8 0v10 M9 0v10
+               M0 1h10 M0 2h10 M0 3h10 M0 4h10 M0 6h10 M0 7h10 M0 8h10 M0 9h10"/>
+      <path class="five-grid" d="M5 0v10 M0 5h10"/>
+    </pattern>
+    <g id="measurement-grid">
+      <rect width="120" height="50" fill="url(#grid-tile)"/>
+      <path class="ten-grid"
+            d="M0 0H120V50H0Z M10 0v50 M20 0v50 M30 0v50 M40 0v50 M50 0v50 M60 0v50
+               M70 0v50 M80 0v50 M90 0v50 M100 0v50 M110 0v50 M0 10h120 M0 30h120 M0 40h120"/>
+      <path class="datum" d="M0 20h120"/>
+      <g class="small center">
+        <text x="0" y="-1.5">0</text>
+        <text x="10" y="-1.5">10</text>
+        <text x="20" y="-1.5">20</text>
+        <text x="30" y="-1.5">30</text>
+        <text x="40" y="-1.5">40</text>
+        <text x="50" y="-1.5">50</text>
+        <text x="60" y="-1.5">60</text>
+        <text x="70" y="-1.5">70</text>
+        <text x="80" y="-1.5">80</text>
+        <text x="90" y="-1.5">90</text>
+        <text x="100" y="-1.5">100</text>
+        <text x="110" y="-1.5">110</text>
+        <text x="120" y="-1.5">120</text>
+      </g>
+      <g class="small end">
+        <text x="-1.6" y=".9">0</text>
+        <text x="-1.6" y="10.9">10</text>
+        <text x="-1.6" y="20.9">20</text>
+        <text x="-1.6" y="30.9">30</text>
+        <text x="-1.6" y="40.9">40</text>
+        <text x="-1.6" y="50.9">50</text>
+      </g>
+    </g>
+  </defs>
+
+  <rect width="297" height="210" fill="#fff"/>
+  <text x="12" y="17" class="title">Two-lead parts bench worksheet</text>
+  <text x="12" y="24">A4 landscape · Millimetres · Print at 100% (Actual Size). Turn off Fit to Page and verify both scale marks.</text>
+  <path class="rule" d="M12 28H285"/>
+
+  <text x="12" y="36" class="heading">Lead pitch scale</text>
+  <g transform="translate(16 49)">
+    <path class="tick" d="M0 0h80 M80 0v-4"/>
+    <use xlink:href="#pitch-ticks-5mm" x="0"/>
+    <use xlink:href="#pitch-ticks-5mm" x="5"/>
+    <use xlink:href="#pitch-ticks-5mm" x="10"/>
+    <use xlink:href="#pitch-ticks-5mm" x="15"/>
+    <use xlink:href="#pitch-ticks-5mm" x="20"/>
+    <use xlink:href="#pitch-ticks-5mm" x="25"/>
+    <use xlink:href="#pitch-ticks-5mm" x="30"/>
+    <use xlink:href="#pitch-ticks-5mm" x="35"/>
+    <use xlink:href="#pitch-ticks-5mm" x="40"/>
+    <use xlink:href="#pitch-ticks-5mm" x="45"/>
+    <use xlink:href="#pitch-ticks-5mm" x="50"/>
+    <use xlink:href="#pitch-ticks-5mm" x="55"/>
+    <use xlink:href="#pitch-ticks-5mm" x="60"/>
+    <use xlink:href="#pitch-ticks-5mm" x="65"/>
+    <use xlink:href="#pitch-ticks-5mm" x="70"/>
+    <use xlink:href="#pitch-ticks-5mm" x="75"/>
+    <g class="small center">
+      <text x="0" y="-5.3">0</text>
+      <text x="5" y="-5.3">5</text>
+      <text x="10" y="-5.3">10</text>
+      <text x="15" y="-5.3">15</text>
+      <text x="20" y="-5.3">20</text>
+      <text x="25" y="-5.3">25</text>
+      <text x="30" y="-5.3">30</text>
+      <text x="35" y="-5.3">35</text>
+      <text x="40" y="-5.3">40</text>
+      <text x="45" y="-5.3">45</text>
+      <text x="50" y="-5.3">50</text>
+      <text x="55" y="-5.3">55</text>
+      <text x="60" y="-5.3">60</text>
+      <text x="65" y="-5.3">65</text>
+      <text x="70" y="-5.3">70</text>
+      <text x="75" y="-5.3">75</text>
+      <text x="80" y="-5.3">80</text>
+    </g>
+  </g>
+  <text x="16" y="55">0.5 mm ticks</text>
+  <text x="108" y="43">Put one lead centre at 0 and read the other</text>
+  <text x="108" y="48">at the same distance below the body.</text>
+  <text x="108" y="55">Leave leads as received. Sample typical and extreme shapes.</text>
+
+  <text x="218" y="36" class="heading">Print scale check</text>
+  <text x="256" y="42" class="center">50 mm</text>
+  <path id="scale-check-horizontal" class="scale" d="M231 45H281 M231 43.5v3 M281 43.5v3"/>
+  <path id="scale-check-vertical" class="scale" d="M231 45V65 M229.5 45h3 M229.5 65h3"/>
+  <text x="235" y="56">20 mm</text>
+  <text x="235" y="64" class="small">Measure end mark to end mark.</text>
+
+  <text x="12" y="66" class="heading">Bent axial parts</text>
+  <text x="12" y="71">Lay the part flat with both legs pointing down the page.</text>
+  <text x="12" y="75">Line up the underside of the body with the dashed line.</text>
+  <text x="157" y="66" class="heading">Radial parts</text>
+  <text x="157" y="71">Lay the part flat with both leads pointing down the page.</text>
+  <text x="157" y="75">Line up the body's lead exit face with the dashed line.</text>
+
+  <use id="bent-grid" xlink:href="#measurement-grid" x="16" y="82"/>
+  <use id="radial-grid" xlink:href="#measurement-grid" x="161" y="82"/>
+  <text x="16" y="138">0.5 mm grid · Read pitch just below the bends and near the tips.</text>
+  <text x="161" y="138">0.5 mm grid · Read pitch at the body exit and near the tips.</text>
+  <text x="12" y="144">Use the lowest gridline that crosses both leads for pitch near the tips. Measure each lead's reach from the dashed line to its tip.</text>
+
+  <text x="12" y="152" class="heading">Sample log</text>
+  <text x="62" y="152">Batch _______________________</text>
+  <text x="147" y="152">Date __________________</text>
+  <text x="224" y="152">Dimensions in mm</text>
+  <path class="rule"
+        d="M12 155H285V192H12Z M53 155v37 M72 155v37 M108 155v37 M143 155v37 M174 155v37 M193 155v37 M220 155v37
+           M12 162h273 M12 168h273 M12 174h273 M12 180h273 M12 186h273"/>
+  <g class="small">
+    <text x="14" y="159.5">Sample ID / marking</text>
+    <text x="55" y="159.5">Part type</text>
+    <text x="74" y="159.5">Body L × W × H</text>
+    <text x="110" y="159.5">Pitch start / tip</text>
+    <text x="145" y="159.5">Lead reach L / R</text>
+    <text x="176" y="159.5">Wire Ø</text>
+    <text x="195" y="159.5">Lead lift</text>
+    <text x="222" y="159.5">Hooks, splay, twist, or snag points</text>
+  </g>
+  <text x="12" y="198">Use calipers for wire diameter and body thickness. View from the side and record the greatest lead lift above the paper.</text>
+</svg>

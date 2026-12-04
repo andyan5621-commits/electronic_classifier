@@ -1,0 +1,13 @@
+{
+  "name": "benchsort",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local control and simulation for a through-hole component sorting station",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "test:firmware": "node tools/simulate-controller.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

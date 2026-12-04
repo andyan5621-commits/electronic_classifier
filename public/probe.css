@@ -1,0 +1,14 @@
+.probe-panel { margin-bottom: 20px; }
+.probe-panel p { margin: 14px 0; max-width: 76ch; color: var(--muted); line-height: 1.5; }
+.probe-fields { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 14px; }
+.probe-fields label { display: grid; gap: 6px; font-size: 14px; font-weight: 650; }
+.probe-fields input, .probe-fields select { font: inherit; background: var(--paper); color: var(--ink); border: 1px solid var(--border); padding: 8px; border-radius: 6px; }
+.probe-panel [data-error="true"] { color: #8d3619; }
+.probe-table { overflow-x: auto; }
+.probe-table table { width: 100%; }
+@media (max-width: 600px) {
+  .probe-table table { table-layout: fixed; font-size: 13px; }
+  .probe-table th, .probe-table td { min-width: 0; padding: 8px 3px; white-space: normal; overflow-wrap: anywhere; }
+  .probe-table th:first-child { width: 12%; }
+  .probe-table th:last-child { width: 27%; }
+}

@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 297 210" role="img" aria-labelledby="title desc">
+  <title id="title">Probe nest and trap, actual-size fabrication drawing</title>
+  <desc id="desc">Trap plate and slots, adjustable V seat positions, clamp retraction and beam paths for the axial sorter.</desc>
+  <style>
+    text { font-family: Arial, sans-serif; fill: #14283b; font-size: 2.85px; paint-order: stroke; stroke: #fff; stroke-width: .8px; stroke-linejoin: round }
+    .title { font-size: 7px; font-weight: bold }
+    .heading { font-size: 3.65px; font-weight: bold }
+    .small { font-size: 2.55px }
+    .center { text-anchor: middle }
+    .cut { fill: none; stroke: #162e41; stroke-width: .35 }
+    .edge { fill: none; stroke: #162e41; stroke-width: .28 }
+    .ref { fill: none; stroke: #406482; stroke-width: .23; stroke-dasharray: 1.4 1 }
+    .dim { fill: none; stroke: #406482; stroke-width: .23 }
+    .guide { fill: #e7eef4; stroke: #406482; stroke-width: .23 }
+    .rule { stroke: #b6c8d6; stroke-width: .27 }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 5 5" refX="4.6" refY="2.5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+      <path d="M0 0 5 2.5 0 5Z" fill="#406482"/>
+    </marker>
+  </defs>
+  <rect width="297" height="210" fill="#fff"/>
+  <text x="12" y="17" class="title">Probe nest and trap</text>
+  <text x="12" y="23">A4 landscape · Millimetres · 1:1 · Print at actual size and measure the scale bar</text>
+  <path class="rule" d="M12 27H285"/>
+
+  <text x="20" y="34" class="heading">Trap plate · top · 84 × 30 × 3</text>
+  <g transform="translate(66 62)">
+    <rect id="trap-outline" x="-42" y="-15" width="84" height="30" class="cut"/>
+    <rect id="release-projection" x="-33" y="-8" width="66" height="16" rx=".5" class="ref"/>
+    <path class="ref" d="M0-19v38M-31 0h62M-42 15h84"/>
+    <rect id="left-front-slot" x="-28" y="-10.75" width="12" height="3.5" rx="1.75" class="cut"/>
+    <rect id="left-back-slot" x="-28" y="7.25" width="12" height="3.5" rx="1.75" class="cut"/>
+    <rect id="right-front-slot" x="16" y="-10.75" width="12" height="3.5" rx="1.75" class="cut"/>
+    <rect id="right-back-slot" x="16" y="7.25" width="12" height="3.5" rx="1.75" class="cut"/>
+    <rect x="-27" y="-12" width="10" height="24" class="ref"/>
+    <rect x="17" y="-12" width="10" height="24" class="ref"/>
+    <path class="ref" d="M-26-7v14h8V-7zm44 0v14h8V-7z"/>
+    <path id="lead-span" class="edge" d="M-30 0h60"/>
+    <rect x="-13.25" y="-5.75" width="26.5" height="11.5" rx="1" class="guide"/>
+    <path class="ref" d="M0-19v38"/>
+    <circle id="contact-left" cx="-22" cy="0" r=".75" class="edge"/>
+    <circle id="contact-right" cx="22" cy="0" r=".75" class="edge"/>
+    <path class="dim" d="M-22-12v-8m44 8v-8m-44 1h44" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <text x="0" y="-21.5" class="center small">44 centres nominal</text>
+    <path class="dim" d="M-42 16v9m84-9v9m-84-1h84" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <text x="0" y="29" class="center small">84 across leads · hinge at Y+15</text>
+    <path class="dim" d="M42-15h7m-7 30h7m-1-30v30" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <text x="53" y="0" class="center small" transform="rotate(-90 53 0)">30 fore and aft</text>
+  </g>
+  <text x="20" y="99" class="small">Solid outline and four 12 × 3.5 slots transfer to stock.</text>
+  <text x="20" y="104" class="small">Dashed rectangle shows the floor window above.</text>
+
+  <text x="132" y="34" class="heading">Set the nest under the release window</text>
+  <text x="132" y="43">Align nest X0 with feeder X0 and nest Y0 with feeder Y+30.</text>
+  <text x="132" y="48">Set the closed lead line 26 below the top of the feeder floor.</text>
+  <text x="132" y="53">Adjust the insulated V centres to X ±20–24, Y0.</text>
+  <text x="132" y="58">Spring contacts sit directly over the V centres.</text>
+  <text x="132" y="63">Check both leads reach with the shortest, most off-centre part.</text>
+
+  <text x="132" y="76" class="heading">Connect outside the falling-part envelope</text>
+  <text x="132" y="85">D10 swings the yoke back upstream. Link to the end of its shaft.</text>
+  <text x="132" y="90">Set A4 NO switch to close after both spring contacts compress.</text>
+  <text x="132" y="95">D11 opens the trap down. Fit its crank and return spring at the side.</text>
+  <text x="132" y="100">Set A3 NO switch to close on the trap tab at the seated position.</text>
+
+  <path class="rule" d="M12 112H285"/>
+  <text x="20" y="121" class="heading">Side section · Y across page · trap closed</text>
+  <g transform="translate(66 165)">
+    <path class="edge" d="M-33-26h25m16 0h25M-33-22.5h25m16 0h25M-8-26v3.5m16-3.5v3.5"/>
+    <path class="ref" d="M-8-22V16M8-22V16M0-28v44"/>
+    <rect id="trap-section" x="-15" y="7" width="30" height="3" class="edge"/>
+    <circle cx="15" cy="8.5" r="1.3" class="edge"/>
+    <path class="dim" d="M18 5.5a4.25 4.25 0 0 1 0 6" marker-end="url(#arrow)"/>
+    <circle cx="0" cy="0" r="5.75" class="guide"/>
+    <path class="edge" d="M-20 0h20"/>
+    <circle cx="-20" cy="0" r="1.3" class="edge"/>
+    <path class="ref" d="M-20 0l10-17.32"/>
+    <path class="dim" d="M-10-17.32h-16m41 25.82h10"/>
+    <path class="ref" d="M-31 2.5h62"/>
+    <path class="dim" d="M19-26h7m-7 26h7m-1-26v26" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <text x="28" y="-12" class="small">26</text>
+    <text x="-35" y="-18.5" class="small">OPEN</text>
+    <text x="-35" y="-14.5" class="small">YOKE</text>
+    <text x="26" y="10" class="small">HINGE</text>
+    <text x="-35" y="7" class="small">BEAM</text>
+  </g>
+  <text x="20" y="183" class="small">Yoke pivot at Y−20. Start with about 60° of opening.</text>
+  <text x="20" y="188" class="small">Both tips must retract completely upstream of the window.</text>
+  <text x="20" y="193" class="small">Place the beam along Y at X0, 2.5 below the lead line.</text>
+
+  <text x="127" y="121" class="heading">Make two insulated V guides</text>
+  <g transform="translate(148 153)">
+    <path id="v-groove-profile" class="cut" d="M-7 7V-5.5h1l6 6 6-6h1V7Z"/>
+    <path class="ref" d="M-12 0h24M0-10V10"/>
+    <circle cx="0" cy="0" r=".45" class="guide"/>
+    <path class="dim" d="M-6-5.5v-6m12 6v-6m-12 1h12" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <text x="0" y="-12.5" class="center small">12 mouth</text>
+    <path class="dim" d="M7 7h6M7-5.5h6M12-5.5V7" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <text x="14" y="2" class="small">12.5</text>
+  </g>
+  <text x="127" y="170" class="small">90° V · 6 deep · 8 wide along the lead</text>
+  <text x="127" y="175" class="small">Cut per profile. Fit to a 10 × 24 foot.</text>
+  <text x="127" y="180" class="small">Transfer M3 holes 9 either side of Y0.</text>
+  <text x="127" y="185" class="small">Keep fasteners flush and polish the V.</text>
+
+  <text x="216" y="121" class="heading">Verify print</text>
+  <path id="scale-bar" class="edge" d="M235 134H285M235 132v4m10-4v4m10-4v4m10-4v4m10-4v4m10-4v4"/>
+  <text x="235" y="140" class="small">0</text>
+  <text x="285" y="140" text-anchor="end" class="small">50 mm</text>
+  <rect id="scale-square" x="259" y="148" width="20" height="20" class="edge"/>
+  <text x="269" y="159" class="center small">20 × 20</text>
+  <text x="216" y="183" class="small">Set both probes to 0.5–1 compression</text>
+  <text x="216" y="188" class="small">within the contact maker’s travel limits.</text>
+  <text x="285" y="198" text-anchor="end" class="small">PROBE · SHEET 2 OF 2</text>
+</svg>

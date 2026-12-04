@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 297 210" role="img" aria-labelledby="title desc">
+  <title id="title">Rotating chute floor patterns</title>
+  <desc id="desc">Actual-size developed floor panels for the wide receiver and straight descent of the rotating chute.</desc>
+  <style>
+    text { font-family: Arial, sans-serif; font-size: 2.85px; fill: #14283b; paint-order: stroke; stroke: #fff; stroke-width: .8px; stroke-linejoin: round }
+    .title { font-size: 6.4px; font-weight: bold }
+    .heading { font-size: 3.65px; font-weight: bold }
+    .small { font-size: 2.55px }
+    .center { text-anchor: middle }
+    .cut { fill: none; stroke: #14283b; stroke-width: .34 }
+    .ref { fill: none; stroke: #406482; stroke-width: .25; stroke-dasharray: 1.4 1 }
+    .dim { fill: none; stroke: #406482; stroke-width: .25 }
+  </style>
+  <rect width="297" height="210" fill="#fff"/>
+  <text x="12" y="14" class="title">Rotating chute floor</text>
+  <text x="143" y="13">A4 landscape · Millimetres · 1:1</text>
+  <text x="143" y="18" class="small">Solid outlines transfer. Dashed lines locate assembly features.</text>
+
+  <g transform="translate(73 24)">
+    <path id="receiver-panel" class="cut" d="M-50 0H50V101.1208L37 143.698V180.953H-37V143.698L-50 101.1208Z"/>
+    <path class="ref" d="M0 0v180.953M-50 58.544h100M-50 101.1208h100M-37 143.698h74"/>
+    <circle id="shaft-projection" class="ref" cx="0" cy="58.544" r="4"/>
+    <text class="heading center" x="0" y="15">A · Receiver and transition</text>
+    <text class="small center" x="0" y="21">100 wide at entry and capture zone</text>
+    <text class="small" x="-47" y="55">Y0 · floor at Z243.9</text>
+    <text class="small" x="-47" y="63">Shaft stays below this surface.</text>
+    <text class="small" x="-46" y="98">Y+40 · begin narrowing</text>
+    <text class="small" x="-33" y="148">Y+80 · finish at 74 wide</text>
+    <text class="small center" x="0" y="177">Join edge · Y+115 · Z202</text>
+  </g>
+
+  <g transform="translate(183 24)">
+    <rect id="descent-panel" class="cut" x="-37" y="0" width="74" height="180.953"/>
+    <path class="ref" d="M0 0v180.953"/>
+    <text class="heading center" x="0" y="15">B · Straight descent</text>
+    <text class="small center" x="0" y="21">74 clear width · 180.95 developed length</text>
+    <text class="small center" x="0" y="28">Join A here · Y+115 · Z202</text>
+    <text class="small center" x="0" y="175">To orienter · Y+285 · Z140</text>
+  </g>
+
+  <text x="231" y="33" class="heading">Sidewalls and cover</text>
+  <text x="231" y="41" class="small">Cut two sides for each floor panel.</text>
+  <text x="231" y="46" class="small">Height above floor is at least 22.</text>
+  <text x="231" y="51" class="small">A edge lengths 101.1, 44.5, 37.3.</text>
+  <text x="231" y="56" class="small">B edge length 181.0.</text>
+  <text x="231" y="64" class="small">Add a removable cover from Y+65.</text>
+  <text x="231" y="69" class="small">Keep the receiver clear above.</text>
+  <text x="231" y="81" class="heading">Floor joints</text>
+  <text x="231" y="89" class="small">Butt both sheets over a backer.</text>
+  <text x="231" y="94" class="small">Make the upper face continuous.</text>
+  <text x="231" y="99" class="small">Put seams and screw heads outside.</text>
+  <text x="231" y="111" class="heading">Height datums</text>
+  <text x="231" y="119" class="small">Y is horizontal along the arm.</text>
+  <text x="231" y="124" class="small">Z is above the bin mounting board.</text>
+  <text x="231" y="129" class="small">Start A at Y−55, Z264.</text>
+  <text x="231" y="134" class="small">Both panels descend at about 20°.</text>
+  <text x="231" y="153" class="heading">Verify print</text>
+  <path id="scale-bar" class="cut" d="M233 164H283M233 162v4m10-4v4m10-4v4m10-4v4m10-4v4m10-4v4"/>
+  <text x="233" y="171" class="small">0</text>
+  <text x="283" y="171" class="small" text-anchor="end">50 mm</text>
+  <rect id="scale-square" class="cut" x="259" y="177" width="20" height="20"/>
+  <text x="269" y="188" class="center small">20 × 20</text>
+  <text x="285" y="204" class="small" text-anchor="end">SELECTOR · SHEET 1 OF 2</text>
+</svg>

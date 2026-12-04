@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 297 210" role="img" aria-labelledby="title description">
+  <title id="title">Bulk lift side cheek and guard, actual-size cuts</title>
+  <desc id="description">Printable outlines for two conveyor side cheeks with a tension slot and a clear upper guard.</desc>
+  <style>
+    text{font:3.3px Arial,sans-serif;fill:#162c3c}.title{font:bold 7px Arial,sans-serif}.head{font:bold 4px Arial,sans-serif}.tiny{font-size:2.8px}.cut{fill:none;stroke:#182b38;stroke-width:.35}.ref{fill:none;stroke:#42677f;stroke-width:.25;stroke-dasharray:1.6 1}.scale{fill:none;stroke:#182b38;stroke-width:.4}
+  </style>
+  <rect width="297" height="210" fill="#fff"/>
+  <text x="12" y="16" class="title">Bulk lift frame</text>
+  <text x="12" y="23">A4 landscape · Millimetres · Print at actual size</text>
+
+  <g transform="translate(18 34)">
+    <rect id="cheek" class="cut" width="256" height="64"/>
+    <path class="ref" d="M8 32H248M18 8v49m220-49v49"/>
+    <rect id="tension-slot" class="cut" x="10.75" y="28.75" width="14.5" height="6.5" rx="3.25"/>
+    <circle id="drive-center" cx="238" cy="32" r="3.25" class="ref"/>
+    <circle cx="18" cy="32" r="18" class="ref"/><circle cx="238" cy="32" r="18" class="ref"/>
+    <text x="62" y="14" class="head">Cheek · cut two · 3 mm aluminum or 6 mm plywood</text>
+    <text x="62" y="22">Shafts 220 apart · 36 mm drums · keep cheeks parallel</text>
+    <text x="62" y="40">Through slot for 6 mm foot shaft. Slide an external bearing plate with it.</text>
+    <text x="62" y="48">At the head, transfer the bearing opening and mounting holes from the bearing on hand.</text>
+    <text x="62" y="56">Mount the gearmotor outside the bearing and couple its shaft to the independent drum shaft.</text>
+    <text x="3" y="61" class="tiny">Foot shaft</text>
+    <text x="222" y="61" class="tiny">Drive head</text>
+  </g>
+
+  <g transform="translate(18 106)">
+    <rect id="guard" class="cut" width="256" height="78"/>
+    <path class="ref" d="M12 12H244V66H12Z"/>
+    <text x="10" y="12" class="head">Upper guard blank · clear 2–3 mm polycarbonate</text>
+    <text x="10" y="24">Mount above the belt on brackets. Leave running clearance for the cleats and largest stock.</text>
+    <text x="10" y="34">Fit separate end hoods where parts enter and leave. Cover the return run and motor coupling.</text>
+    <text x="10" y="44">Add side strips as needed to cover the full frame. Keep the inlet opening behind a guard baffle.</text>
+    <text x="10" y="54">Set the entire frame on a 65° starter slope toward the high end. Slot the foot mount for adjustment.</text>
+  </g>
+  <path class="scale" d="M18 191v4m0-2h50m0-2v4"/><text x="18" y="201">50 mm scale check</text>
+  <rect x="246" y="156" width="20" height="20" class="scale" fill="#fff"/><text x="243" y="182" class="tiny">20 × 20 mm</text>
+</svg>

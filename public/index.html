@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4ed">
+    <meta name="description" content="Sort mixed resistors and capacitors by measured value.">
+    <title>BenchSort | Component sorting station</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="page-width header-content">
+        <span class="wordmark">
+          <span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+          BenchSort<span class="brand-period">.</span>
+        </span>
+        <div class="connection-controls">
+          <span class="mode-label" id="mode-label"><span></span>Simulation mode</span>
+          <button type="button" class="button button-outline connect-button" id="connect-button">
+            <span class="plug-icon" aria-hidden="true"></span><span id="connect-label">Connect &amp; start sorter</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-width">
+      <div class="page-intro">
+        <div>
+          <h1>Component sorter</h1>
+          <p>Sort mixed resistors and capacitors into bins by measured value.</p>
+        </div>
+      </div>
+      <p class="connection-message" id="connection-message" role="status" hidden></p>
+
+      <div class="station-grid">
+        <section class="panel batch-panel" aria-labelledby="batch-title">
+          <div class="panel-header">
+            <h2 id="batch-title">Batch control</h2>
+            <span class="status-pill" id="batch-status" role="status" data-status="ready">Ready</span>
+          </div>
+
+          <div class="instrument" id="instrument" data-stage="feed">
+            <div class="instrument-top">
+              <span id="feed-label">Simulated feed</span>
+              <span class="feed-meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            </div>
+            <div class="stages">
+              <div class="stage stage-feed">
+                <div class="stage-art hopper" aria-hidden="true">
+                  <i class="part part-one"></i><i class="part part-two"></i><i class="part part-three"></i>
+                  <i class="hopper-base"></i>
+                </div>
+                <span>Feed</span>
+              </div>
+              <div class="stage-connector" aria-hidden="true"></div>
+              <div class="stage stage-measure">
+                <div class="stage-art meter" aria-hidden="true"><i></i><i></i><i></i></div>
+                <span>Measure</span>
+              </div>
+              <div class="stage-connector" aria-hidden="true"></div>
+              <div class="stage stage-route">
+                <div class="stage-art output" aria-hidden="true"><i></i><i></i><i></i></div>
+                <span>Route</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="simulation-controls">
+            <div class="progress-label">
+              <span><strong id="parts-processed">0</strong><span id="parts-total"></span> processed</span>
+              <span id="parts-remaining"></span>
+            </div>
+            <progress id="batch-progress" max="1" value="0" aria-label="Batch progress"></progress>
+            <div class="batch-actions">
+              <button type="button" class="button button-primary" id="run-button">
+                <span id="run-icon" class="run-icon" aria-hidden="true"></span><span id="run-label">Run batch</span>
+              </button>
+              <button type="button" class="button button-outline" id="load-button">Load mixed batch</button>
+              <button type="button" class="button button-text" id="reset-button">Reset</button>
+            </div>
+          </div>
+          <div class="device-controls" id="device-controls" hidden>
+            <p id="device-progress">Waiting for the first measurement.</p>
+            <button type="button" class="button button-outline" id="simulation-button">Use simulation</button>
+          </div>
+        </section>
+
+        <section class="panel bins-panel" aria-labelledby="bins-title">
+          <div class="panel-header">
+            <h2 id="bins-title">Sorting bins</h2>
+            <span class="panel-note">Collected parts</span>
+          </div>
+          <div class="bins-grid" id="bins"></div>
+        </section>
+
+        <section class="panel activity-panel" aria-labelledby="activity-title">
+          <div class="panel-header">
+            <h2 id="activity-title">Part activity</h2>
+            <div class="activity-filters" aria-label="Filter part activity">
+              <button type="button" aria-pressed="true" id="show-all">All parts</button>
+              <button type="button" aria-pressed="false" id="show-review">Review only</button>
+            </div>
+          </div>
+          <p class="active-reading" id="active-reading" role="status" hidden></p>
+          <div class="activity-empty" id="activity-empty">Run the batch to see measured values and bin destinations here.</div>
+          <div class="activity-table" id="activity-table" tabindex="0" aria-label="Part activity table" hidden>
+            <table>
+              <thead>
+                <tr><th scope="col">Part</th><th scope="col">Measurement</th><th scope="col">Identified value</th><th scope="col">Destination</th></tr>
+              </thead>
+              <tbody id="activity-rows"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+
+      <details class="panel setup-panel">
+        <summary>
+          <span>
+            <span class="details-title">Box setup</span>
+            <span class="details-description">Choose which values go into each physical box.</span>
+          </span>
+        </summary>
+        <form id="setup-form" class="setup-content" novalidate>
+          <p>Enter a value such as 4.7 kΩ or 100 nF. Bare numbers use Ω for resistors and nF for capacitors. Empty and relabel the physical boxes before applying changes.</p>
+          <p id="setup-lock" hidden>Pause the simulation or disconnect the device to edit box assignments.</p>
+          <fieldset id="setup-fields">
+            <legend>Sorting box assignments</legend>
+            <div class="setup-grid" id="setup-grid"></div>
+            <div class="setup-actions">
+              <button type="submit" class="button button-primary">Apply and reset counts</button>
+              <button type="button" class="button button-outline" id="setup-defaults">Restore defaults</button>
+            </div>
+          </fieldset>
+          <p id="setup-message" role="status" hidden></p>
+        </form>
+      </details>
+      <details class="panel marking-panel">
+        <summary>
+          <span>
+            <span class="details-title">Marking lookup</span>
+            <span class="details-description">Decode printed values for individual parts.</span>
+          </span>
+        </summary>
+        <div class="marking-content">
+          <div>
+            <form id="marking-form" novalidate>
+              <div class="marking-fields">
+                <label for="marking">Component marking
+                  <input id="marking" name="marking" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. 4k7" required>
+                </label>
+                <label for="marking-hint">Type hint
+                  <select id="marking-hint" name="hint"><option value="auto">Auto-detect</option></select>
+                </label>
+              </div>
+              <button type="submit" class="button button-primary">Decode marking</button>
+            </form>
+            <div class="marking-samples">
+              <span>Try a sample</span>
+              <button class="button button-outline" type="button" data-marking="4k7">4k7</button>
+              <button class="button button-outline" type="button" data-marking="100 nF">100 nF</button>
+              <button class="button button-outline" type="button" data-marking="104">104</button>
+            </div>
+          </div>
+          <div id="marking-result" class="marking-result" aria-live="polite">
+            <p>Enter a marking to see its possible values.</p>
+          </div>
+        </div>
+      </details>
+      <p class="probe-link"><a href="/probe.html" target="_blank" rel="noopener">Check the electrical probe with a reference part</a></p>
+      <noscript><p class="connection-message">Enable JavaScript to run the sorter in your browser.</p></noscript>
+    </main>
+  </body>
+</html>
