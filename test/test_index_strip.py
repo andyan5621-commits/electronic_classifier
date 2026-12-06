@@ -1,0 +1,64 @@
+import importlib
+from pathlib import Path
+import sys
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+checker = importlib.import_module("check-index")
+
+
+def frame(*parts):
+    w, h = checker.SIZE
+    data = bytearray(b"\xfa\xfa\xfa" * (w * h))
+    for cx, cy in parts:
+        x = (cx - checker.WINDOW[0]) * 6
+        y = (cy - checker.WINDOW[1]) * 6
+        for row in range(y - 4, y + 5):
+            start = 3 * (row * w + x - 18)
+            data[start : start + 3 * 37] = b"\x11\x66\x70" * 37
+    return data
+
+
+class IndexedStripTest(unittest.TestCase):
+    def run_case(self, advanced, second, first=None, clearance=4):
+        return checker.assess(
+            frame(),
+            [frame(*(first or [(80, 70)])), frame(*advanced), frame(*second)],
+            32,
+            clearance,
+        )
+
+    def test_spacing_and_incomplete_transfers(self):
+        downstream = [(80, 110)]
+        both = [(80, 70), *downstream]
+        report = self.run_case(downstream, both)
+        self.assertEqual(report["status"], "two_spaced_footprints_observed")
+        self.assertEqual(report["apparent_travel_mm"], 40)
+        self.assertAlmostEqual(report["projected_axial_gap_mm"], 38.5)
+        for advanced, second, expected in [
+            ([(80, 72)], both, "landing_not_cleared_downstream"),
+            ([], both, "advanced_footprint_unresolved"),
+            (downstream, downstream, "second_release_unresolved"),
+            (downstream, [(80, 70), (80, 114)], "previous_footprint_changed_on_release"),
+        ]:
+            with self.subTest(expected=expected):
+                self.assertEqual(self.run_case(advanced, second)["reason"], expected)
+        self.assertEqual(
+            self.run_case(downstream, both, first=[(72, 70), (89, 70)])["reason"],
+            "first_release_unresolved",
+        )
+        self.assertEqual(
+            self.run_case(downstream, both, clearance=40)["reason"], "insufficient_visible_gap"
+        )
+
+    def test_connected_pair_is_not_counted_as_one_blue_body(self):
+        loaded = frame((74, 70), (86, 70))
+        w, _ = checker.SIZE
+        # Black connecting wire makes one silhouette around two teal bodies.
+        y = (70 - checker.WINDOW[1]) * 6
+        left = (74 - checker.WINDOW[0]) * 6 + 19
+        right = (86 - checker.WINDOW[0]) * 6 - 18
+        loaded[3 * (y * w + left) : 3 * (y * w + right)] = bytes(3 * (right - left))
+        report = checker.assess(frame(), [loaded, loaded, loaded], 32, 4)
+        self.assertEqual(report["phases"]["first_release"]["footprints"], 1)
+        self.assertEqual(report["reason"], "multiple_body_cues_in_footprint")
