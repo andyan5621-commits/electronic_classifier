@@ -6,6 +6,8 @@ from pathlib import Path
 import subprocess
 import sys
 
+from tray_fiducials import TOP_EDGES, detect_markers
+
 FIELD_MM = (160, 200)
 DENSITY = 6
 MARKS_MM = ((-8, -8), (168, -8), (168, 208), (-8, 208))
@@ -21,12 +23,18 @@ def point(text):
     return x, y
 
 
-def rectify(photo, output, corners):
+def stored_size(photo):
     size = subprocess.check_output(
         ["identify", "-ping", "-format", "%w %h\n", str(photo.resolve())], text=True)
     if len(size.splitlines()) != 1:
         raise ValueError("Choose one still image.")
-    width, height = map(int, size.split())
+    return tuple(map(int, size.split()))
+
+
+def rectify(photo, output, corners, *, top_edge=None):
+    width, height = stored_size(photo)
+    if corners is None:
+        corners = detect_markers(photo, (width, height), MARKS_MM, top_edge)
     for i, (x, y) in enumerate(corners):
         if not (0 <= x < width and 0 <= y < height):
             raise ValueError("A marker falls outside the stored image.")
@@ -54,13 +62,21 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("photo", type=Path)
     parser.add_argument("output", type=Path, help="new PNG file")
-    parser.add_argument("corners", nargs=4, type=point, metavar="X,Y",
+    parser.add_argument("corners", nargs="*", type=point, metavar="X,Y",
                         help="stored image coordinates of TL TR BR BL marker centres")
+    parser.add_argument("--auto", action="store_true", help="detect the four printed black discs")
+    parser.add_argument("--top-edge", choices=TOP_EDGES,
+                        help="which edge of the stored image faces the printed heading (required with --auto)")
     args = parser.parse_args()
     if args.output.suffix.lower() != ".png":
         parser.error("Choose a PNG output path.")
+    if args.auto:
+        if args.corners or args.top_edge is None:
+            parser.error("Use --auto with --top-edge and omit the manual coordinates.")
+    elif len(args.corners) != 4 or args.top_edge is not None:
+        parser.error("Supply four manual X,Y pairs or use --auto with --top-edge.")
     try:
-        rectify(args.photo, args.output, args.corners)
+        rectify(args.photo, args.output, args.corners or None, top_edge=args.top_edge)
     except (ValueError, OSError, subprocess.CalledProcessError) as error:
         sys.exit(f"Tray rectification failed: {error}")
 
