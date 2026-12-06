@@ -46,3 +46,9 @@ Connected regions under nine pixels are ignored by segmentation. A detected isla
 ### Software verification
 
 Two real resistor outlines from the earlier tray photo were placed on an empty reference in a synthetic sequence. Moving the first outline by exactly 40 mm in software produced a reported travel of 40 mm and a projected gap of 28 mm after the second release. In a separate replay, a 5 mm advance left the landing area occupied and the checker reported review. These replays check the interpretation of images. Paper friction, grouped arrivals and snag rates need the physical trial above.
+
+## Single-resistor ramp observation
+
+In the hand trial a resistor accelerated down the cardboard, cleared the lip without snagging, and slid approximately 30–40 mm forward on the stationary paper. After settling, it stayed in place relative to the moving paper. This supports separating the landing and indexing phases. It is one qualitative observation; the exact footprint end, landing scatter and strip travel were not measured.
+
+The original drawing reserves 36 mm downstream of the lip. For repeat captures, inspect the reported first centroid and downstream extent relative to the lip, including the bent tips. These are final positions, not measurements of the sliding path. Before evaluating a batch, reserve a landing zone covering representative settling footprints plus a margin. For example, `--landing-end-y-mm 105` reserves 53 mm after the lip at Y 52. This is a trial setting. The checker requires the previous footprint to clear that whole zone before the next release. Keep the 40 mm strip advance separate from the distance travelled during landing. Upstream single-part release is still unverified.

@@ -18,7 +18,6 @@ from tray_frames import FIELD_PX, PX_PER_MM, read_frame
 WINDOW = (48, 50, 112, 145)
 LANDING = (60, 52, 100, 88)
 SIZE = ((WINDOW[2] - WINDOW[0]) * PX_PER_MM, (WINDOW[3] - WINDOW[1]) * PX_PER_MM)
-LOCAL_LANDING = tuple((v - WINDOW[i % 2]) * PX_PER_MM for i, v in enumerate(LANDING))
 PHASES = ("first_release", "advanced", "second_release")
 
 
@@ -30,11 +29,11 @@ def window_rgb(frame):
     )
 
 
-def stationary_regions(empty, loaded, threshold):
+def stationary_regions(empty, loaded, threshold, local_landing):
     contrast = delta(empty, loaded)
     if sum(v >= threshold for v in contrast) > len(contrast) / 3:
         raise ValueError("background_changed")
-    return components(contrast, SIZE, LOCAL_LANDING, threshold, 9)
+    return components(contrast, SIZE, local_landing, threshold, 9)
 
 
 def translated_overlap(a, b):
@@ -68,20 +67,24 @@ def grouped_colour_cue(pixels, regions):
     return None
 
 
-def assess(empty, captures, threshold, clearance):
+def assess(empty, captures, threshold, clearance, landing_end=LANDING[3]):
+    if not LANDING[1] < landing_end < WINDOW[3]:
+        raise ValueError("Landing end must lie downstream of the lip and inside the observation window.")
+    landing = (*LANDING[:3], landing_end)
+    local_landing = tuple(round((v - WINDOW[i % 2]) * PX_PER_MM) for i, v in enumerate(landing))
     report = dict(
         status="review",
         threshold=threshold,
         required_gap_mm=clearance,
         window_mm=WINDOW,
-        landing_mm=LANDING,
+        landing_mm=landing,
         phases={},
     )
     initial = indexed = None
     for name, pixels in zip(PHASES, captures, strict=True):
         report["phase"] = name
         try:
-            regions = stationary_regions(empty, pixels, threshold)
+            regions = stationary_regions(empty, pixels, threshold, local_landing)
         except ValueError as error:
             report["reason"] = str(error)
             return report
@@ -97,6 +100,13 @@ def assess(empty, captures, threshold, clearance):
             report["reason"] = cue
             return report
         if name == "first_release":
+            if len(regions) == 1:
+                region = regions[0]
+                # Centroid and footprint end in the stopped frame, relative to the lip.
+                report["first_centroid_from_lip_mm"] = round(
+                    WINDOW[1] + (region.center[1] + 0.5) / PX_PER_MM - LANDING[1], 2)
+                report["first_downstream_extent_from_lip_mm"] = round(
+                    WINDOW[1] + region.bounds[3] / PX_PER_MM - LANDING[1], 2)
             if len(regions) != 1 or regions[0].role != "target":
                 report["reason"] = "first_release_unresolved"
                 return report
@@ -108,7 +118,7 @@ def assess(empty, captures, threshold, clearance):
             indexed = regions[0]
             travel = (indexed.center[1] - initial.center[1]) / PX_PER_MM
             report["apparent_travel_mm"] = round(travel, 2)
-            if intersects(indexed.bounds, LOCAL_LANDING) or indexed.bounds[1] < LOCAL_LANDING[3]:
+            if intersects(indexed.bounds, local_landing) or indexed.bounds[1] < local_landing[3]:
                 report["reason"] = "landing_not_cleared_downstream"
                 return report
             if translated_overlap(initial, indexed) < 0.75:
@@ -116,7 +126,7 @@ def assess(empty, captures, threshold, clearance):
                 return report
         else:
             at_lip = [r for r in regions if r.role == "target"]
-            downstream = [r for r in regions if r.bounds[1] >= LOCAL_LANDING[3]]
+            downstream = [r for r in regions if r.bounds[1] >= local_landing[3]]
             if len(regions) != 2 or len(at_lip) != 1 or len(downstream) != 1:
                 report["reason"] = "second_release_unresolved"
                 return report
@@ -153,6 +163,8 @@ def main():
     parser.add_argument(
         "--threshold", type=int, choices=range(1, 256), default=32, metavar="1..255"
     )
+    parser.add_argument("--landing-end-y-mm", type=int, default=LANDING[3],
+                        help="downstream edge of the reserved landing area in field coordinates")
     args = parser.parse_args()
     if not math.isfinite(args.gap_mm) or args.gap_mm <= 0:
         parser.error("Provide a finite positive gap.")
@@ -177,7 +189,7 @@ def main():
                     )
                     path = rectified
                 frames.append(window_rgb(read_frame(path)))
-        print(json.dumps(assess(frames[0], frames[1:], args.threshold, args.gap_mm), indent=2))
+        print(json.dumps(assess(frames[0], frames[1:], args.threshold, args.gap_mm, args.landing_end_y_mm), indent=2))
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
         parser.exit(1, f"Index check failed: {error}\n")
 

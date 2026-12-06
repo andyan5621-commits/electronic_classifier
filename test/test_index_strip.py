@@ -72,3 +72,16 @@ class IndexedStripTest(unittest.TestCase):
             image[start:start + 9] = bytes(9)
         report = checker.assess(frame(), [image, image, image], 32, 4)
         self.assertEqual(report["reason"], "small_foreground_unresolved")
+
+    def test_long_runout_and_reserved_landing_area(self):
+        stop = frame((80,92))
+        index = frame((80,132))
+        second = frame((80,92),(80,132))
+        captures = [stop,index,second]
+        initial = checker.assess(frame(),captures,32,4)
+        self.assertEqual(initial["reason"],"first_release_unresolved")
+        self.assertAlmostEqual(initial["first_centroid_from_lip_mm"],40,delta=0.1)
+        result = checker.assess(frame(),captures,32,4,landing_end=105)
+        self.assertEqual(result["status"],"two_spaced_footprints_observed")
+        self.assertEqual(checker.assess(frame(),[stop,frame((80,102)),second],32,4,105)["reason"],
+                         "landing_not_cleared_downstream")
