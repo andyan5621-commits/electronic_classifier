@@ -13,8 +13,12 @@ function expectedDefaultBin({ type, value }) {
 
 function summarizeValues(values, referenceValue) {
   const count = values.length;
-  if (count === 0) return { count, min: null, max: null, spread: null,
-    meanErrorPercent: null, meanAbsoluteErrorPercent: null, maxAbsoluteErrorPercent: null };
+  if (count === 0) {
+    return {
+      count, min: null, max: null, spread: null,
+      meanErrorPercent: null, meanAbsoluteErrorPercent: null, maxAbsoluteErrorPercent: null
+    };
+  }
 
   let min = Infinity;
   let max = -Infinity;
@@ -29,7 +33,10 @@ function summarizeValues(values, referenceValue) {
     meanAbsoluteError += Math.abs(error) / count;
     maxAbsoluteError = Math.max(maxAbsoluteError, Math.abs(error));
   }
-  const percent = error => Number.isFinite(100 * error) ? 100 * error : null;
+  const percent = error => {
+    const result = 100 * error;
+    return Number.isFinite(result) ? result : null;
+  };
   return {
     count, min, max, spread: count > 1 ? max - min : null,
     meanErrorPercent: percent(meanError),
