@@ -6,6 +6,8 @@ The simulator runs immediately on a computer. The physical machine is a prototyp
 
 For the photographed batch of bent breadboard parts, see the [mixed tray intake experiment and offline photo locator](mechanical/intake/mixed-tray.md).
 
+Use [the three-photo replay](mechanical/intake/tray-trial.md) to register an empty/before/after sequence, find an isolated departure and inspect projected lead clearance.
+
 ## Run a batch
 
 ### Docker development container

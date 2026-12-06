@@ -10,6 +10,8 @@ The ruler in IMG_1104 spans approximately 40 original-image pixels per millimetr
 
 The batch includes banded axial bodies with parallel, splayed and hooked legs, bead-shaped and box-shaped two-lead packages, glass-bodied axial parts, and cylindrical cans with leads emerging from one end. The hand-held views show height differences that an overhead body outline misses. Treat cans as potentially polarized, and any unverified two-lead package as electrically unknown. Package shape alone does not establish a safe test voltage, polarity or value.
 
+For original target photos, use the [three-frame replay](tray-trial.md). The [unpowered pickup coupon](../pickup/README.md) provides interchangeable tip geometry and a repeatable physical fit test.
+
 ## Flat tray and pickup experiment
 
 1. Start with a removable, flat, matte tray with a pale unmarked surface. For the first trial use a clear working field about 160 × 200 mm, with a surrounding margin for the camera to see the outermost tips. Mount the camera perpendicular to the tray and use diffuse light from both sides. Calibrate at the working plane with the ruler, then move it outside the analysis area.
