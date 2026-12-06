@@ -95,16 +95,16 @@ def assess(empty, captures, threshold, clearance, landing_end=LANDING[3]):
         if any(r.role == "field_edge" for r in regions):
             report["reason"] = "partial_footprint"
             return report
-        cue = grouped_colour_cue(pixels, regions)
-        if cue:
-            report["reason"] = cue
-            return report
         if name in ("first_release", "second_release"):
             arrivals = sum(r.role == "target" for r in regions)
             report["phases"][name]["landing_footprints"] = arrivals
             if arrivals > 1:
                 report["reason"] = "multiple_landing_footprints"
                 return report
+        cue = grouped_colour_cue(pixels, regions)
+        if cue:
+            report["reason"] = cue
+            return report
         if name == "first_release":
             if len(regions) == 1:
                 region = regions[0]
