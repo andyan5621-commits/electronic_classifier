@@ -8,7 +8,7 @@ For the photographed batch of bent breadboard parts, see the [mixed tray intake 
 
 Use [the three-photo replay](mechanical/intake/tray-trial.md) to register an empty/before/after sequence, find an isolated departure and inspect projected lead clearance.
 
-Use the [indexed-strip trial](mechanical/intake/indexed-feed.md) to check whether a fixed shelf and a moving paper strip can space successive releases from a bent-lead batch.
+Several bent-lead resistors slid down the trial ramp together. The [stopped-group workflow](mechanical/intake/group-cycle.md) screens a settled charge for one hand-inspectable part and keeps tangled or unknown material in a removable review catch. The [A4 card patterns](mechanical/intake/group-parts.pdf) and [assembly drawing](mechanical/intake/group-handling.svg) cover this unpowered bench prototype.
 
 ## Run a batch
 
@@ -100,6 +100,7 @@ console.log(decision.binId, decision.display); // 3, 10 kΩ
 
 - **Reassign a box.** Use the dashboard's box settings between batches to choose each component type, value and tolerance. Empty and relabel the physical boxes before starting another run. For integration, `configureBins(specs)` in [station.js](lib/station.js) validates and activates a six-box layout. The routing function also accepts a bin array as its second argument. ID 0 is reserved for review.
 - **Add a measured family.** Extend the probe and [controller firmware](firmware/electronic_sorter/controller.cpp) with a measurement that distinguishes that family. Register its value field, operating range, acquisition time, predicted trace and formatter in [probe.js](lib/probe.js). Assign a bin and add known-good and reject fixtures to [the routing tests](test/station.test.js). A family requiring different excitation or additional features also needs a corresponding acquisition and model change.
+- **Add a package shape.** The stopped-strip screen can describe a body and its visible leads independently of its electrical identity. For a future DIP op-amp module, add package and orientation recognition, a pickup tool that clears both pin rows, and marking-based identification against supported part numbers. Any powered test would also need a matching socket, a verified pinout and supply limits for that exact part. Unknown ICs currently go to review. [Package profiles](mechanical/intake/package-profiles.md)
 - **Add marking formats.** Register the component's parsers, units and labeled examples in [components.js](lib/components.js). The standalone `classify(text, hint)` function and marking lookup discover registered types automatically.
 - **Add physical boxes.** Expand the selector positions and exit sensor I/O in the firmware, extend the rack and bin map, and calibrate each new outlet. The supplied controller has seven physical outlets.
 

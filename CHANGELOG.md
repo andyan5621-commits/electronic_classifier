@@ -1,5 +1,12 @@
 # BenchSort prototype history
 
+## v1.0.0-prototype.4
+
+- Recorded the bent-lead ramp trials and added stopped-frame checks for indexed transport. The observed group releases moved the next bench prototype to a stationary strip with a bounded charge.
+- Added photo-based target selection, one-transfer verification, and review-catch accounting. A missing nest witness, a disturbed scene, or an unreconciled count holds the batch. The replay runs locally and can register raw phone captures.
+- Added an opt-in projected-shape screen for compact blue bead packages with two visible leads. Shape alone grants no electrical classification.
+- Included a dimensioned card fixture and actual-size A4 patterns. The catch seam, manual pickup and physical reload block still need bench verification.
+
 ## v1.0.0-prototype.3
 
 - Added a one-command replay for original tray photos, including rotated phone captures. The four fiducial discs register the image, and eight separate printed ticks check the fit at the field edges.
