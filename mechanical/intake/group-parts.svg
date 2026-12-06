@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297">
+  <title>BenchSort stopped-strip card parts, A4 at actual size</title>
+  <desc>A fold-up review catch, entry tongue, sweep paddle, loading slip and collar pattern. A 100 millimetre rule checks print scale.</desc>
+  <style>
+    text { font-family: "DejaVu Sans", sans-serif; font-size: 3.2px; fill: #161616 }
+    .h { font-size: 5.5px; font-weight: bold }
+    .sub { font-size: 3.5px; font-weight: bold }
+    .cut,.fold,.scale { fill: none; stroke: #111; stroke-width: .24; stroke-linejoin: round }
+    .fold { stroke-dasharray: 2 1.5 }
+  </style>
+  <rect width="210" height="297" fill="white"/>
+  <text x="12" y="16" class="h">Stopped-strip card parts</text>
+  <text x="12" y="23">Print A4 at actual size. Trace onto smooth card. Solid lines cut, dashed lines fold.</text>
+  <text x="12" y="29">Keep printed faces and exposed tape away from the leads. Dimensions in millimetres.</text>
+
+  <path class="cut" d="M12 40 H132 V90 H117 V105 H27 V90 H12 Z"/>
+  <path class="fold" d="M27 40 V90 H117 V40"/>
+  <text x="34" y="49">Open mouth toward strip</text>
+  <text x="34" y="68" class="sub">Review catch</text>
+  <text x="34" y="74">90 × 50 floor</text>
+  <text x="34" y="100">15 mm back wall</text>
+  <text x="138" y="52">Fold three walls up.</text>
+  <text x="138" y="58">Tape the back corners</text>
+  <text x="138" y="64">on the outside.</text>
+  <text x="138" y="76">Support the floor level</text>
+  <text x="138" y="82">with the paper strip.</text>
+
+  <text x="12" y="117" class="sub">Entry tongue</text>
+  <rect class="cut" x="12" y="123" width="80" height="18"/>
+  <text x="19" y="134">80 × 18 · use thin smooth card</text>
+  <text x="12" y="148">Overlap the catch floor by 10 mm.</text>
+  <text x="12" y="154">Keep the upstream edge flush.</text>
+  <text x="111" y="117" class="sub">Sweep paddle</text>
+  <rect class="cut" x="111" y="123" width="79" height="35" rx="1"/>
+  <text x="117" y="141">79 mm wide in an 80 mm lane</text>
+
+  <text x="12" y="172" class="sub">Loading slip</text>
+  <rect class="cut" x="12" y="177" width="52" height="74" rx="1"/>
+  <text x="17" y="188">Rest collar on this end.</text>
+  <text x="17" y="245">Grip and slide out.</text>
+  <text x="79" y="172" class="sub">Open loading collar</text>
+  <rect class="cut" x="79" y="177" width="52" height="48"/>
+  <rect class="cut" x="87" y="185" width="36" height="32"/>
+  <text x="90" y="199">Cut out centre</text>
+  <text x="90" y="206">36 × 32</text>
+  <text x="137" y="183">Trace several collars.</text>
+  <text x="137" y="189">Join layers until the</text>
+  <text x="137" y="195">walls retain the test</text>
+  <text x="137" y="201">charge. Check leads</text>
+  <text x="137" y="207">can clear the collar</text>
+  <text x="137" y="213">when lifted straight up.</text>
+  <text x="79" y="237">Make the pinned dock blank to fit the finished guides.</text>
+  <text x="79" y="244">The separate layout shows where the parts sit on the target.</text>
+
+  <path class="scale" d="M12 269 H112 M12 266 V272 M112 266 V272"/>
+  <text x="12" y="280">Measure between the end marks. Use the patterns only if this measures 100 mm.</text>
+</svg>

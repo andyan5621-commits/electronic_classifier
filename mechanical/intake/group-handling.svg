@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="792" height="480"
+     viewBox="0 0 792 480" role="img" aria-labelledby="title desc">
+  <title id="title">Stopped-strip micro-batch recovery layout</title>
+  <desc id="desc">Plan on the existing camera target and a magnified section at the review catch. A pinned blank blocks the loader upstream of the lip at Y52. The paper stays clamped at A. A paddle sweeps downstream between the recovery cheeks, across a tongue overlapping the catch floor by 10 millimetres, and into a removable review catch.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" markerWidth="7" markerHeight="7"
+            refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L8 4L0 8Z" fill="#256763"/>
+    </marker>
+    <style>
+      text { font-family: DejaVu Sans, sans-serif; font-size: 13px; fill: #263638 }
+      .title { font-size: 24px; font-weight: bold }
+      .heading { font-size: 17px; font-weight: bold }
+      .small { font-size: 12px }
+      .muted { fill: #4b6367 }
+      .field { fill: #f9fbfb; stroke: #9fb0b2 }
+      .paper { fill: #e4f2ee; stroke: #4b7976 }
+      .window { fill: none; stroke: #4f696e; stroke-dasharray: 4 3 }
+      .landing { fill: #fff; stroke: #758b8e }
+      .inset { fill: #e1ecec; stroke: #446967; stroke-dasharray: 3 2 }
+      .catch { fill: #fae9c9; stroke: #885d33 }
+      .tongue { fill: #f1d398; stroke: #885d33 }
+      .cheek { fill: none; stroke: #256763; stroke-width: 2 }
+      .detail { fill: none; stroke: #586e70; stroke-width: 1 }
+      .arrow { fill: none; stroke: #256763; stroke-width: 1.5; marker-end: url(#arrow) }
+    </style>
+  </defs>
+
+  <rect width="792" height="480" fill="white"/>
+  <text x="24" y="34" class="title">Stopped-strip review recovery</text>
+  <text x="24" y="56" class="muted">Bench layout · dimensions in mm</text>
+  <path class="detail" d="M24 70H768"/>
+  <text x="24" y="94" class="heading">Plan on camera target</text>
+  <text x="461" y="94" class="heading">Catch section through X80</text>
+
+  <!-- Plan coordinates are target mm, with +Y down. -->
+  <g id="plan" transform="translate(40 125) scale(1.43)" stroke-width=".65">
+    <rect id="field" class="field" width="160" height="200"/>
+    <g fill="#263638">
+      <circle id="tl" cx="-8" cy="-8" r="3"/>
+      <circle id="tr" cx="168" cy="-8" r="3"/>
+      <circle id="br" cx="168" cy="208" r="3"/>
+      <circle id="bl" cx="-8" cy="208" r="3"/>
+    </g>
+    <rect id="strip" class="paper" x="45" y="-12" width="70" height="230"/>
+    <rect id="blank" x="53" y="30" width="54" height="13" fill="#d5dedf" stroke="#586e70"/>
+    <circle cx="103" cy="36.5" r="1.7" fill="white" stroke="#586e70"/>
+    <rect id="window" class="window" x="48" y="50" width="64" height="95"/>
+    <rect id="landing" class="landing" x="60" y="52" width="40" height="36"/>
+    <rect id="inset" class="inset" x="62" y="54" width="36" height="32"/>
+    <path id="lip" d="M54 52H106" stroke="#586e70"/>
+    <circle id="release" cx="80" cy="70" r="2" fill="#256763"/>
+    <path id="cheeks" class="cheek" d="M40 50V155 M120 50V155"/>
+    <rect id="catch" class="catch" x="35" y="155" width="90" height="50"/>
+    <path id="walls" d="M35 155V205H125V155" fill="none" stroke="#885d33" stroke-width="2"/>
+    <rect id="tongue" class="tongue" x="40" y="147" width="80" height="18"/>
+    <path id="mouth" d="M35 155H125" stroke="#885d33" stroke-dasharray="3 2"/>
+    <path id="index-a" class="detail" d="M115 218H127"/>
+  </g>
+
+  <path class="detail" d="M187.3 177.2H263L280 164H296 M191.6 199.4H271L280 188H296
+                          M183 235H296 M200.2 269H296 M211.6 301H296
+                          M211.6 335.2H296 M218.8 385H296 M221.6 436.7H296"/>
+  <text x="302" y="168">Pinned loading blank</text>
+  <text x="302" y="192">Lip · Y52</text>
+  <text x="302" y="231">Landing inset</text>
+  <text x="302" y="247" class="small muted">X62–98 · Y54–86</text>
+  <text x="302" y="273">Camera window</text>
+  <text x="302" y="297">Recovery cheeks</text>
+  <text x="302" y="313" class="small muted">X40 and X120</text>
+  <text x="302" y="339">Tongue · Y147–165</text>
+  <text x="302" y="381">Review catch</text>
+  <text x="302" y="397" class="small muted">90 × 50 clear floor</text>
+  <text x="302" y="441">Strip end at A · Y218</text>
+  <text x="154.4" y="147" class="small" text-anchor="middle">70 mm strip</text>
+  <path class="arrow" d="M154.4 302V329"/>
+  <text x="154.4" y="295" class="small" text-anchor="middle">Sweep +Y</text>
+  <text x="151" y="407" text-anchor="middle" class="small">Review</text>
+
+  <!-- Section Y distances use 3 SVG units/mm, with vertical features exaggerated. -->
+  <g id="section" transform="translate(475 163)">
+    <rect class="field" x="0" y="104" width="277" height="13"/>
+    <rect class="paper" x="0" y="101" width="277" height="3"/>
+    <path id="catch-section" class="catch" d="M81 91H231V49H236V101H81Z"/>
+    <path id="tongue-section" class="tongue" d="M57 100L81 88H111V91H81L57 101Z"/>
+    <path class="arrow" d="M19 80H111"/>
+    <text x="19" y="72" class="small">+Y sweep</text>
+    <path class="detail" d="M57 104V132 M81 104V153 M111 104V132 M231 104V132"/>
+    <text x="55" y="145" text-anchor="end" class="small">Y147</text>
+    <text x="81" y="167" text-anchor="middle" class="small">Y155</text>
+    <text x="113" y="145" class="small">Y165</text>
+    <text x="231" y="145" text-anchor="middle" class="small">Y205</text>
+    <path class="detail" d="M81 35V41 M81 38H111 M111 35V41 M96 38L124 21"/>
+    <text x="128" y="24">10 mm overlap</text>
+    <path class="detail" d="M242 49H248 M245 49V91 M242 91H248"/>
+    <text x="252" y="74" class="small">≈15</text>
+  </g>
+
+  <text x="461" y="361">Feather the tongue onto supported paper.</text>
+  <text x="461" y="382">Aim for ≤1 mm total rise to the catch floor.</text>
+  <text x="461" y="410">Close the mouth and lid before lift-out.</text>
+  <text x="461" y="441" class="small muted">Vertical clearances exaggerated</text>
+</svg>
