@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prioritise isolated projected axial shapes for unpowered manual fit checks."""
+"""Prioritise isolated projected package shapes for unpowered manual fit checks."""
 
 import argparse
 import base64
@@ -13,7 +13,11 @@ from xml.etree import ElementTree as ET
 
 from tray_colour import locate
 from tray_frames import FIELD_PX, PX_PER_MM, difference, read_frame
+from tray_package_profiles import is_blue_bead, visible_bead_arms
 from tray_silhouettes import inspect
+
+
+PROFILES = ("axial", "mixed")
 
 
 def overlaps(a, b):
@@ -102,12 +106,15 @@ def next_step(result, spread_attempts):
     return {"action": "review_remaining", "reason": "unresolved_shapes"}
 
 
-def screen(empty, loaded, threshold, tip_width_mm):
+def screen(empty, loaded, threshold, tip_width_mm, profile="axial"):
+    if profile not in PROFILES:
+        raise ValueError(f"Unknown package profile {profile!r}. Choose axial or mixed.")
+    profile_fields = {"profile": profile} if profile == "mixed" else {}
     scan = inspect(empty, loaded, threshold)
     if scan["status"] != "observed":
-        return dict(status=scan["status"], regions=[])
+        return dict(status=scan["status"], regions=[], **profile_fields)
     if len(scan["regions"]) > 300:
-        return dict(status="too_many_regions_for_spread", regions=[])
+        return dict(status="too_many_regions_for_spread", regions=[], **profile_fields)
     w, h = FIELD_PX
     bodies, clusters = locate(loaded, w, h, PX_PER_MM, (0, 0, 1, 1))
     records = []
@@ -127,13 +134,23 @@ def screen(empty, loaded, threshold, tip_width_mm):
             body = bodies_here[0]
             length, width = body["visible_color_mm"]
             record.update(body_center_px=body["center_px"], body_size_mm=[length, width])
-            if not (4.5 <= length <= 8 and 1.3 <= width <= 3.2 and length >= 2.2 * width):
-                reasons.append("outside_axial_trial_profile")
+            if 4.5 <= length <= 8 and 1.3 <= width <= 3.2 and length >= 2.2 * width:
+                if profile == "mixed":
+                    record["package_profile"] = "axial"
+                record["projected_extents_px"] = visible_arms(
+                    empty, loaded, box, body["bounds_px"], threshold
+                )
+            elif profile == "mixed" and is_blue_bead(empty, loaded, box, body, threshold):
+                record["package_profile"] = "bead"
+                record["projected_extents_px"] = visible_bead_arms(
+                    empty, loaded, box, body["bounds_px"], threshold
+                )
+            elif profile == "mixed":
+                reasons.append("outside_mixed_trial_profiles")
             else:
-                tips = visible_arms(empty, loaded, box, body["bounds_px"], threshold)
-                record["projected_extents_px"] = tips
-                if len(tips) != 2:
-                    reasons.append("lead_extents_unresolved")
+                reasons.append("outside_axial_trial_profile")
+            if "projected_extents_px" in record and len(record["projected_extents_px"]) != 2:
+                reasons.append("lead_extents_unresolved")
         edge = min(box[0], box[1], w - 1 - box[2], h - 1 - box[3])
         distance = min([edge] + [gap(box, b) for j, b in enumerate(outlines) if i != j])
         record["lower_bound_visible_gap_mm"] = round(distance / PX_PER_MM, 2)
@@ -143,7 +160,8 @@ def screen(empty, loaded, threshold, tip_width_mm):
             reasons.append("insufficient_projected_clearance")
         record["status"] = "review" if reasons else "inspect_by_hand"
         records.append(record)
-    return dict(status="observed", threshold=threshold, tool_width_mm=tip_width_mm, regions=records)
+    return dict(status="observed", threshold=threshold, tool_width_mm=tip_width_mm,
+                regions=records, **profile_fields)
 
 
 def write_overlay(path, photo, result):
@@ -218,6 +236,8 @@ def main():
     parser.add_argument(
         "--threshold", type=int, choices=range(1, 256), default=32, metavar="1..255"
     )
+    parser.add_argument("--profile", choices=PROFILES, default="axial",
+                        help="package shapes to screen (default: axial; mixed adds blue beads)")
     parser.add_argument("--overlay", type=Path, help="new standalone SVG with numbered outlines")
     parser.add_argument("--spread-attempts", type=int, default=0,
                         help="legacy retry count accepted for compatibility; crowded regions go to review")
@@ -228,7 +248,8 @@ def main():
         parser.error("Provide a positive finite tool width.")
     try:
         result = screen(
-            read_frame(args.empty), read_frame(args.loaded), args.threshold, args.tool_width_mm
+            read_frame(args.empty), read_frame(args.loaded), args.threshold, args.tool_width_mm,
+            profile=args.profile,
         )
         result["next_step"] = next_step(result, args.spread_attempts)
         if args.overlay:

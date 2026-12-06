@@ -101,6 +101,7 @@ def analysis_version():
         "tray_fiducials.py",
         "tray_checkmarks.py",
         "screen-tray.py",
+        "tray_package_profiles.py",
         "tray_frames.py",
         "tray_colour.py",
         "tray_silhouettes.py",
