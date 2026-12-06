@@ -94,6 +94,33 @@ def write_json(path, value):
     path.write_text(json.dumps(value, indent=2, allow_nan=False) + "\n", encoding="utf-8")
 
 
+def analysis_version():
+    files = (
+        "tray-trial.py",
+        "rectify-tray.py",
+        "tray_fiducials.py",
+        "tray_checkmarks.py",
+        "screen-tray.py",
+        "tray_frames.py",
+        "tray_colour.py",
+        "tray_silhouettes.py",
+        "check-lift.py",
+        "diagnose-lift.py",
+        "lift_diagnostics.py",
+    )
+    digest = hashlib.sha256()
+    for name in files:
+        digest.update(name.encode("ascii") + b"\0")
+        digest.update(hashlib.sha256((TOOLS / name).read_bytes()).digest())
+    version = subprocess.check_output(["convert", "-version"], text=True).splitlines()[0]
+    return dict(
+        schema=1,
+        sources_sha256=digest.hexdigest(),
+        python=sys.version.split()[0],
+        imagemagick=version,
+    )
+
+
 def replay(args, work):
     manifest = {}
     frames = []
@@ -134,6 +161,7 @@ def replay(args, work):
         scans.append(scan)
     target = infer_departure(*scans)
     summary = dict(
+        analysis=analysis_version(),
         source=manifest,
         tool_width_mm=args.tool_width_mm,
         observed_region_counts=[

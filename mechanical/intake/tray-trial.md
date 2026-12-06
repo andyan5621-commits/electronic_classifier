@@ -9,7 +9,7 @@ python3 tools/tray-trial.py inbox/empty.jpg inbox/before.jpg inbox/after.jpg \
   inbox/analysis/trial-01 --top-edges right top top --tool-width-mm 4
 ```
 
-Choose a new trial directory per run. Misregistration, incomplete fiducials or an input error stop processing before a results folder is published. The command keeps a SHA-256 digest of each capture in `results/trial.json`. All output remains local.
+Choose a new trial directory per run. Misregistration, incomplete fiducials or an input error stop processing before a results folder is published. The command keeps a SHA-256 digest of each capture, an analysis-source fingerprint, and the Python and ImageMagick versions in `results/trial.json`. All output remains local.
 
 ## Inspect the spread
 
