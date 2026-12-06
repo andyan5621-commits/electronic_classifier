@@ -14,11 +14,12 @@ class TrayPriorityTest(unittest.TestCase):
                                        (3, 8.7, "inspect_by_hand")]]
         self.assertEqual(next_step(dict(status="observed", regions=rows), 0)["region_id"], 3)
 
-    def test_retry_budget_and_unknown_shapes(self):
+    def test_crowded_regions_go_directly_to_review(self):
         row = dict(status="review", reasons=["insufficient_projected_clearance"])
         result = dict(status="observed", regions=[row])
-        self.assertEqual(next_step(result, 1), dict(action="spread_then_recapture", attempt=2))
-        self.assertEqual(next_step(result, 2)["action"], "review_remaining")
+        for attempts in (0, 1, 2, 5):
+            self.assertEqual(next_step(result, attempts),
+                             dict(action="review_remaining", reason="insufficient_projected_clearance"))
         row["reasons"] = ["outside_axial_trial_profile"]
         self.assertEqual(next_step(result, 0)["reason"], "unresolved_shapes")
         self.assertEqual(next_step(dict(status="observed", regions=[]), 0)["action"], "verify_empty_tray")

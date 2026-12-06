@@ -98,9 +98,7 @@ def next_step(result, spread_attempts):
         return {"action": "inspect_one_by_hand", "region_id": first["id"],
                 "visible_gap_mm": first["lower_bound_visible_gap_mm"]}
     if any("insufficient_projected_clearance" in r["reasons"] for r in regions):
-        if spread_attempts < 2:
-            return {"action": "spread_then_recapture", "attempt": spread_attempts + 1}
-        return {"action": "review_remaining", "reason": "spacing_retries_exhausted"}
+        return {"action": "review_remaining", "reason": "insufficient_projected_clearance"}
     return {"action": "review_remaining", "reason": "unresolved_shapes"}
 
 
@@ -222,7 +220,7 @@ def main():
     )
     parser.add_argument("--overlay", type=Path, help="new standalone SVG with numbered outlines")
     parser.add_argument("--spread-attempts", type=int, default=0,
-                        help="consecutive unsuccessful redistributions of this spread")
+                        help="legacy retry count accepted for compatibility; crowded regions go to review")
     args = parser.parse_args()
     if args.spread_attempts < 0:
         parser.error("Provide a nonnegative redistribution count.")

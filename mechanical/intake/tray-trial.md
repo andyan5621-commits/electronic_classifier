@@ -51,4 +51,6 @@ The operator reported that 3 of 5 tweezer lifts left neighbouring components und
 
 The screen now suggests a single next action in `next_step`. Of the axial shapes already eligible for manual inspection, inspect the one with the largest projected gap first. Use a fresh registered image after any lift, tray movement or accidental drag. IDs and distances from the old frame expire. In the archived before frame, using the example 4 mm tool envelope, four regions cleared the existing screen. Region 5 ranked first at 8.67 mm. This ranking has yet to be verified in a pickup trial.
 
-If insufficient spacing blocks all candidates, the screen suggests redistributing and re-imaging the tray. Pass the count of consecutive unsuccessful redistributions via `--spread-attempts`. After two, it requests review. Other unresolved shapes also go to review. Two is an experimental stopping rule. Keep the tool withdrawn during redistribution. This workflow issues no motion commands.
+After the tweezer trial, the operator tried a tap and stronger shaking. The resistors slid together on the base and remained close. For this batch the screen now sends clearance-blocked leftovers directly to review. The previous retry-count flag remains accepted for older scripts. Keep the tool withdrawn, and recapture before using any region ID after the scene changes.
+
+The next intake experiment is [metered loading onto an indexing strip](indexed-feed.md). It targets spacing between successive arrivals. Already interlocked groups need their own review path.
