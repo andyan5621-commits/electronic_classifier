@@ -14,3 +14,35 @@ Use a strip of matte paper as a hand-advanced belt and a separate stiff card as 
 ## Starting dimensions
 
 The largest bounding-box diagonal among 22 before-frame regions in the December 6 replay was 28.1 mm. This figure includes projected leads and shadows and applies only to that spread. As a starting layout, mark release centres 40 mm apart. For two footprints each extending at most 14.1 mm either side of its placement centre along travel, with each centre landing within 2 mm of its mark, the minimum axial gap is 40 − 2 × 14.1 − 2 × 2 = 7.8 mm. This is a geometric example: the lip does not guarantee centre placement, and a hooked pair can arrive as one unit. Verify the actual footprints and landing scatter. Keep registration marks outside the camera's empty-reference working field.
+
+## Short physical trial
+
+Lay a matte paper strip on a flat table. Rest the smooth edge of a stiff card just over the strip. Keep the lip in the same position while the strip slides under it. A ruler beside the strip is sufficient for the first manual trial.
+
+First ease a single bent resistor down the card onto the strip. Hold the card still, pull the strip 40 mm away from the lip, and stop. Check whether both lead tips cleared the landing area. Release a second resistor there. Record whether the first rode along, skidded, or caught at the lip, and whether the two parts ended up clear of one another.
+
+If that transfer works, try five loose resistors together on the card. Raise the back of the card slowly until stock begins to slide, then level it. Count the bodies that actually crossed the lip on that release. Advance the strip only after the remaining stock has stopped. Record single, grouped, no-release and snag outcomes separately. This second check determines whether a simple tipping shelf deserves further testing as an upstream meter. A strip can make room between successive releases while still carrying several parts from the same release. Stop on a snag and set the group aside intact.
+
+## Optional camera measurement
+
+Use the [setup drawing](strip-setup.svg) with the fixed [A4 camera target](tray-target.pdf) for measurement. The nominal release centre is (80, 70) mm. Pull the strip toward increasing Y, parallel to the long side of the sheet. Use an unmarked strip long enough that it continues to cover the observation window through the full stroke. Keep the four printed black discs visible and the shelf lip and camera in fixed positions. Keep upstream stock outside the observed strip window. For the first transfer, take four stills with hands withdrawn:
+
+1. Empty shelf and empty strip in place.
+2. First part stationary on the strip.
+3. Strip advanced and stopped, **before** the next release.
+4. Second release stationary, with the first footprint still in view.
+
+Run from the project root, replacing the names with your four files. The top edges specify where the printed heading appears in each stored image. For already rectified 960 × 1200 PNGs, omit the top edges.
+
+```sh
+python3 tools/check-index.py inbox/empty.jpg inbox/first.jpg inbox/advanced.jpg inbox/second.jpg \
+  --top-edges top top top top > inbox/index-report.json
+```
+
+The check compares each phase with the empty reference in a fixed 64 × 95 mm window. The landing rectangle runs from (60, 52) to (100, 88) mm. A first footprint must fit in the landing rectangle. Its entire visible outline must clear the downstream boundary after the index. The shape match checks at least 75% silhouette overlap after compensating for translation. After the second release, the first footprint must still match with no more than 1 mm of apparent centroid shift. The program reports observed travel and edge-to-edge axial gap. The default 4 mm gap is an experimental setting and can be changed with `--gap-mm`. Independent registration and inspection of fine lead tips are still required for physical tolerances.
+
+Connected regions under nine pixels are ignored by segmentation. A detected island smaller than 1 mm², a clipped footprint, a broad scene change, evidence of two coloured bodies in one footprint, or a failed phase yields a review reason. Two spaced footprints cannot establish two single components: a closely stacked pair can look like one package. Verify body counts at the lip. The checker reads stopped-frame evidence and issues no actuator commands.
+
+### Software verification
+
+Two real resistor outlines from the earlier tray photo were placed on an empty reference in a synthetic sequence. Moving the first outline by exactly 40 mm in software produced a reported travel of 40 mm and a projected gap of 28 mm after the second release. In a separate replay, a 5 mm advance left the landing area occupied and the checker reported review. These replays check the interpretation of images. Paper friction, grouped arrivals and snag rates need the physical trial above.

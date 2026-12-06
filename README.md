@@ -8,6 +8,8 @@ For the photographed batch of bent breadboard parts, see the [mixed tray intake 
 
 Use [the three-photo replay](mechanical/intake/tray-trial.md) to register an empty/before/after sequence, find an isolated departure and inspect projected lead clearance.
 
+Use the [indexed-strip trial](mechanical/intake/indexed-feed.md) to check whether a fixed shelf and a moving paper strip can space successive releases from a bent-lead batch.
+
 ## Run a batch
 
 ### Docker development container

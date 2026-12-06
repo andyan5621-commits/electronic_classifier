@@ -62,3 +62,13 @@ class IndexedStripTest(unittest.TestCase):
         report = checker.assess(frame(), [loaded, loaded, loaded], 32, 4)
         self.assertEqual(report["phases"]["first_release"]["footprints"], 1)
         self.assertEqual(report["reason"], "multiple_body_cues_in_footprint")
+
+
+    def test_isolated_speck_is_not_a_release(self):
+        image = frame()
+        width, _ = checker.SIZE
+        for y in range(120, 123):
+            start = 3 * (y * width + 140)
+            image[start:start + 9] = bytes(9)
+        report = checker.assess(frame(), [image, image, image], 32, 4)
+        self.assertEqual(report["reason"], "small_foreground_unresolved")

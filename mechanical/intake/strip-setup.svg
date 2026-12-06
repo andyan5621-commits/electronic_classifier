@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1170" height="1005"
+     viewBox="0 0 390 335" role="img" aria-labelledby="title desc">
+  <title id="title">Hand-indexed intake strip bench setup</title>
+  <desc id="desc">Top and side views of a fixed stiff-card shelf over a 70 millimetre matte paper strip on the 160 by 200 millimetre target. All four fiducials stay exposed. The inspection window starts at Y 50, waiting stock stays upstream of Y 50, and the downstream lip aligns with the landing area’s upstream edge at Y 52. Release at nominal X 80, Y 70 with a footprint spanning Y 52 to 88. Pull the strip 40 millimetres in positive Y from bench mark A to B, stop, check both lead tips and the body have cleared the landing area, then release again at the same drop centre.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 6 6" refX="5.4" refY="3" markerWidth="4"
+            markerHeight="4" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0L6 3L0 6Z" fill="#125f69"/>
+    </marker>
+    <style>
+      text { font-family: Arial, sans-serif; font-size: 4.2px; fill: #202a32 }
+      .title { font-size: 9px; font-weight: bold }
+      .heading { font-size: 5.5px; font-weight: bold }
+      .label { font-weight: bold }
+      .small { font-size: 3.8px }
+      .centre { text-anchor: middle }
+      .end { text-anchor: end }
+      .rule { fill: none; stroke: #9babaf; stroke-width: .4 }
+      .detail { fill: none; stroke: #455660; stroke-width: .45 }
+      .guide { fill: none; stroke: #455660; stroke-width: .45; stroke-dasharray: 1.5 1.1 }
+      .datum { fill: none; stroke: #125f69; stroke-width: .5 }
+      .travel { fill: none; stroke: #125f69; stroke-width: .9; marker-end: url(#arrow) }
+      .ghost { fill: none; stroke: #125f69; stroke-width: .55; stroke-dasharray: 2 1.4 }
+      .paper { fill: #e2f2f1; stroke: #125f69; stroke-width: .55 }
+      .card { fill: #f7e5c4; stroke: #795324; stroke-width: .65 }
+      .foot { fill: #e9c891; stroke: #795324; stroke-width: .55; stroke-dasharray: 1.5 1 }
+      .keep-clear { fill: none; stroke: #9babaf; stroke-width: .5; stroke-dasharray: 1.4 1.1 }
+    </style>
+  </defs>
+
+  <rect width="390" height="335" fill="#fff"/>
+  <text x="14" y="17" class="title">Hand-indexed intake strip</text>
+  <text x="14" y="26">Bench setup on the existing tray target · Dimensions in mm</text>
+  <path class="rule" d="M14 31H376 M204 38V321"/>
+  <text x="14" y="42" class="heading">Top view</text>
+
+  <!-- Top-view geometry is in target field coordinates, with +Y down. -->
+  <g id="top-view" transform="translate(28 62)">
+    <rect id="field" width="160" height="200" fill="#fafbfa" stroke="#9babaf" stroke-width=".45"/>
+    <g class="keep-clear">
+      <circle cx="-8" cy="-8" r="7"/>
+      <circle cx="168" cy="-8" r="7"/>
+      <circle cx="168" cy="208" r="7"/>
+      <circle cx="-8" cy="208" r="7"/>
+    </g>
+    <g id="fiducials" fill="#161b1f">
+      <circle id="fiducial-tl" cx="-8" cy="-8" r="3"/>
+      <circle id="fiducial-tr" cx="168" cy="-8" r="3"/>
+      <circle id="fiducial-br" cx="168" cy="208" r="3"/>
+      <circle id="fiducial-bl" cx="-8" cy="208" r="3"/>
+    </g>
+    <g class="small label">
+      <text x="2" y="-6.7">TL</text>
+      <text x="158" y="-6.7" class="end">TR</text>
+      <text x="158" y="204.8" class="end">BR</text>
+      <text x="2" y="209.3">BL</text>
+    </g>
+    <path class="travel" d="M0 0H19"/>
+    <path class="travel" d="M0 0V19"/>
+    <text x="22" y="-2.2" class="small label">+X</text>
+    <text x="3" y="23" class="small label">+Y</text>
+    <text x="4" y="8" class="small">(0, 0)</text>
+
+    <rect id="strip-at-a" class="paper" x="45" y="-12" width="70" height="230"/>
+    <path id="advanced-end" class="ghost" d="M45 218V258H115V218"/>
+
+    <rect id="landing-footprint-span" x="45.5" y="52" width="69" height="36" fill="#c8e5e3"/>
+    <rect id="indexed-footprint-span" x="45.5" y="92" width="69" height="36" fill="#c8e5e3" fill-opacity=".35"/>
+
+    <rect id="shelf" class="card" x="29" y="22" width="102" height="30" rx="1"/>
+    <rect id="left-support" class="foot" x="31" y="27" width="12" height="19"/>
+    <rect id="right-support" class="foot" x="117" y="27" width="12" height="19"/>
+    <text x="80" y="31" class="label centre">Fixed stiff-card shelf</text>
+    <rect id="waiting-stock-zone" x="48" y="35" width="64" height="12" rx="1" fill="#edcf9f"/>
+    <text x="80" y="42.5" class="small centre">Hold waiting stock at Y &lt; 50</text>
+
+    <path id="inspection-start" class="guide" d="M0 50H160"/>
+    <path class="detail" d="M22 50V57 M130 52L134 58H137"/>
+    <text x="4" y="63" class="small label">Inspection starts</text>
+    <text x="4" y="68.5" class="small">Y 50</text>
+    <text x="139" y="59.4" class="small label">Lip · Y 52</text>
+
+    <circle id="drop-centre" cx="80" cy="70" r="2.35" fill="#fff" stroke="#125f69" stroke-width=".65"/>
+    <path class="datum" d="M76.5 70H83.5 M80 66.5V73.5 M84 70H116"/>
+    <text x="119" y="71.5" class="label">Nominal drop</text>
+    <text x="119" y="77" class="small">X 80, Y 70</text>
+
+    <path class="datum" d="M45.5 88H114.5L116.5 90"/>
+    <text x="119" y="91.5" class="label">Landing footprint</text>
+    <text x="119" y="97" class="small">Y 52–88</text>
+
+    <path class="travel" d="M80 76V103" stroke-dasharray="2 1.4"/>
+    <g id="first-part-after-index" transform="translate(80 110)">
+      <path class="detail" d="M-12 2L-8 0H-4 M4 0H8L12 -2"/>
+      <rect x="-4" y="-1.6" width="8" height="3.2" rx="1.1" fill="#455660"/>
+    </g>
+    <path class="ghost" d="M45.5 92H114.5 M45.5 128H114.5"/>
+    <path class="detail" d="M94 110H116"/>
+    <text x="119" y="108.5" class="label">First part at B</text>
+    <text x="119" y="114" class="small">Y 92–128 if carried</text>
+    <text x="119" y="119.5" class="small">the full 40 mm</text>
+
+    <path class="travel" d="M80 132V152"/>
+    <text x="86" y="144" class="label">+Y travel</text>
+    <path class="datum" d="M45 164H115 M45 161V167 M115 161V167"/>
+    <rect x="68" y="160" width="24" height="8" fill="#e2f2f1"/>
+    <text x="80" y="165.6" class="label centre">≈70 mm</text>
+    <text x="80" y="177" class="centre">Matte paper strip</text>
+    <text x="4" y="188" class="small label">Target field</text>
+    <text x="4" y="194" class="small">160 × 200 mm</text>
+
+    <g id="bench-index">
+      <text x="120" y="212" class="small">Fixed bench marks</text>
+      <path id="index-a" class="datum" d="M116 218H127"/>
+      <text x="130" y="219.4" class="label">A</text>
+      <path id="index-b" class="datum" d="M116 258H127"/>
+      <text x="130" y="259.4" class="label">B</text>
+      <path class="datum" d="M140 218H146 M143 218V258 M140 258H146"/>
+      <text x="148" y="239.4" class="label">40 mm</text>
+    </g>
+  </g>
+
+  <text x="218" y="42" class="heading">Side view through X = 80</text>
+  <text x="218" y="50" class="small">Vertical clearance exaggerated</text>
+
+  <g id="side-view">
+    <path d="M222 117H372V122H222Z" fill="#eef1f0" stroke="#9babaf" stroke-width=".45"/>
+    <path class="detail" d="M222 116H372"/>
+    <path class="paper" d="M230 114H368V116H230Z"/>
+    <path class="foot" style="fill: none" d="M249 116V102H290V116Z"/>
+    <path class="card" d="M238 98H301Q303 98 303 100Q303 102 301 102H238Z"/>
+    <path class="travel" d="M302 103Q305 104 309 110"/>
+    <path class="datum" d="M308 113H315 M311.5 111V114"/>
+    <path class="travel" d="M320 108H365"/>
+    <text x="365" y="104" class="small label end">+Y</text>
+
+    <path class="detail" d="M252 66V96 M284 80L300 98 M316 80L311.5 106"/>
+    <text x="252" y="63" class="label centre">Fixed stiff card</text>
+    <text x="284" y="77" class="small centre">Smooth lip · Y 52</text>
+    <text x="318" y="76" class="small label">Hand release</text>
+    <path class="detail" d="M222 92H231L249 109 M324 134V124L327 115 M366 142V120"/>
+    <text x="222" y="87" class="small">Side support</text>
+    <text x="295" y="111" class="small">Gap</text>
+    <text x="324" y="139" class="small centre">Moving strip</text>
+    <text x="371" y="147" class="small end">Target on rigid tray</text>
+    <text x="218" y="135" class="small">Fix both supports outside</text>
+    <text x="218" y="140" class="small">the strip’s swept path.</text>
+  </g>
+
+  <path class="rule" d="M218 155H376"/>
+  <text x="218" y="167" class="heading">Release cycle</text>
+  <g id="release-cycle">
+    <text x="218" y="180" class="label">1  Release at A</text>
+    <text x="218" y="187">Align the downstream edge with A. With the</text>
+    <text x="218" y="193">strip stationary, ease one part off the lip.</text>
+
+    <text x="218" y="205" class="label">2  Advance +Y</text>
+    <text x="218" y="212">Hold waiting stock upstream of Y 50. Pull until</text>
+    <text x="218" y="218">the strip’s downstream edge reaches B.</text>
+
+    <text x="218" y="230" class="label">3  Stop</text>
+    <text x="218" y="237">Check that the first body and both lead tips</text>
+    <text x="218" y="243">have cleared the landing area.</text>
+
+    <text x="218" y="255" class="label">4  Next release</text>
+    <text x="218" y="262">With the strip stationary and the landing area</text>
+    <text x="218" y="268">clear, release at the same drop centre.</text>
+  </g>
+
+  <rect x="218" y="282" width="158" height="38" rx="1.5" fill="#f2f6f5"/>
+  <text x="224" y="293" class="label">Keep all four fiducials visible</text>
+  <text x="224" y="301">Keep the strip, shelf, supports and tape clear of</text>
+  <text x="224" y="307">the dashed margins. Put bench marks beyond</text>
+  <text x="224" y="313">the downstream field edge.</text>
+</svg>

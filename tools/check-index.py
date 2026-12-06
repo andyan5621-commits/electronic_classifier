@@ -86,6 +86,9 @@ def assess(empty, captures, threshold, clearance):
             report["reason"] = str(error)
             return report
         report["phases"][name] = {"footprints": len(regions)}
+        if any(len(r.points) < PX_PER_MM**2 for r in regions):
+            report["reason"] = "small_foreground_unresolved"
+            return report
         if any(r.role == "field_edge" for r in regions):
             report["reason"] = "partial_footprint"
             return report
