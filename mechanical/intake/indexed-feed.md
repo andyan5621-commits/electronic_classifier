@@ -21,7 +21,11 @@ Lay a matte paper strip on a flat table. Rest the smooth edge of a stiff card ju
 
 First ease a single bent resistor down the card onto the strip. Hold the card still, pull the strip 40 mm away from the lip, and stop. Check whether both lead tips cleared the landing area. Release a second resistor there. Record whether the first rode along, skidded, or caught at the lip, and whether the two parts ended up clear of one another.
 
-If that transfer works, try five loose resistors together on the card. Raise the back of the card slowly until stock begins to slide, then level it. Count the bodies that actually crossed the lip on that release. Advance the strip only after the remaining stock has stopped. Record single, grouped, no-release and snag outcomes separately. This second check determines whether a simple tipping shelf deserves further testing as an upstream meter. A strip can make room between successive releases while still carrying several parts from the same release. Stop on a snag and set the group aside intact.
+### Five-resistor release result
+
+The operator repeated the staggered, single-layer pile trial. Several resistors crossed together on some attempts and the whole remaining group slid almost immediately on others. There is no per-attempt log from which to estimate a single-release rate or determine whether the leads hooked. The observed group releases rule out relying on levelling the card after the first body crosses. No repeat of this tilt trial is needed.
+
+Keep the strip as transport for settled parts. Move the one-at-a-time selection step to a stationary inspection area, where the camera can inspect a whole arrival before any pickup. Screen isolated bodies individually and take a fresh view after each lift. Keep crowded or unresolved material unpowered for review. A bounded upstream supply and a way to handle that remainder are still needed for unattended mixed-pour operation. The original single-release strip checker now explicitly labels several distinct footprints in the landing area as a grouped arrival and returns review. Footprints can merge or fragment, so their number is not a verified part count.
 
 ## Optional camera measurement
 

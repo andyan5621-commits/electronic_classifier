@@ -45,7 +45,7 @@ class IndexedStripTest(unittest.TestCase):
                 self.assertEqual(self.run_case(advanced, second)["reason"], expected)
         self.assertEqual(
             self.run_case(downstream, both, first=[(72, 70), (89, 70)])["reason"],
-            "first_release_unresolved",
+            "multiple_landing_footprints",
         )
         self.assertEqual(
             self.run_case(downstream, both, clearance=40)["reason"], "insufficient_visible_gap"
@@ -85,3 +85,16 @@ class IndexedStripTest(unittest.TestCase):
         self.assertEqual(result["status"],"two_spaced_footprints_observed")
         self.assertEqual(checker.assess(frame(),[stop,frame((80,102)),second],32,4,105)["reason"],
                          "landing_not_cleared_downstream")
+
+    def test_group_releases_remain_in_review(self):
+        for count in (3, 4, 5):
+            group = [(66 + i*7, 70) for i in range(count)]
+            with self.subTest(count=count):
+                for report, phase in [
+                    (self.run_case([(80,110)], [], first=group), "first_release"),
+                    (self.run_case([(80,110)], [(80,110),*group]), "second_release")
+                ]:
+                    self.assertEqual(report["status"], "review")
+                    self.assertEqual(report["phase"], phase)
+                    self.assertEqual(report["reason"], "multiple_landing_footprints")
+                    self.assertEqual(report["phases"][phase]["landing_footprints"], count)
