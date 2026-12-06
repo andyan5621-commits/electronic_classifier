@@ -132,3 +132,13 @@ npm test
 npm run test:firmware
 python3 -m unittest discover -s test -p 'test_*.py'
 ```
+
+### Windows photo shortcut
+
+Place `container/bsend.cmd` in the Windows folder containing the photos. With the existing Ubuntu WSL setup, it imports all JPG, JPEG and PNG files alongside it into the BenchSort inbox. Double-click it in File Explorer, or enter `.\bsend` from that folder in a Windows terminal. Files with the same names replace the previous inbox copies.
+
+To install it from the running container to the existing forwarding folder, run this once from Windows:
+
+```powershell
+wsl -d Ubuntu -u root --cd /mnt/c/electronic_classifier --exec docker compose cp dev:/workspace/container/bsend.cmd /mnt/c/Users/YOUR_NAME/Desktop/forwarding/bsend.cmd
+```
