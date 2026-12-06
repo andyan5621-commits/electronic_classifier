@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 
 SPEC = importlib.util.spec_from_file_location(
-    "tray_preview", Path(__file__).resolve().parents[1] / "tools" / "tray-preview.py"
+    "tray_preview", Path(__file__).resolve().parents[1] / "tools" / "tray_colour.py"
 )
 tray_preview = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(tray_preview)
