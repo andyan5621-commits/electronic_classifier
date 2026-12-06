@@ -2,7 +2,7 @@
 
 ## Print and set up
 
-1. Print [tray-target.svg](tray-target.svg) on matte white A4 paper in portrait at 100% (Actual Size). Disable page fitting, headers and footers. Measure between the end-tick centres on each scale bar with a tool that resolves 0.25 mm or finer. Both spans must read 100.00 ± 0.25 mm. Reprint if either fails.
+1. Print the [PDF target](tray-target.pdf) or [SVG target](tray-target.svg) on matte white A4 paper in portrait at 100% (Actual Size). Disable page fitting, headers and footers. Measure between the end-tick centres on each scale bar with a tool that resolves 0.25 mm or finer. Both spans must read 100.00 ± 0.25 mm. Reprint if either fails.
 2. Fix the sheet flat to a rigid tray, clear of the field and the four black discs. Mount the camera perpendicular to the tray and light it from both sides with diffuse light. Keep all four discs fully visible with margin, and keep the sheet heading at the top. Lock the camera position, focus, exposure and lighting for the run. Capture an empty reference frame.
 3. Use the disc centres in the order below to map image pixels to the sheet plane. Rectify the full target or retain the raw frame for marker detection, then crop the field for part observations. Recheck the mapping after moving the camera or sheet.
 
