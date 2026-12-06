@@ -25,6 +25,8 @@ The screen can also run on one registered empty and one registered loaded frame 
 
 The replay looks for a single isolated before footprint with no after overlap. Every other footprint needs a distinct after match with at least 65% rectangle overlap by intersection over union. A contrast island under 36 pixels fully enclosed in a larger footprint is retained in the screen and raw change results and omitted from box counting. A split, merge or distant shift can leave the inferred departure unresolved. To examine a known pickup area, pass `--box-mm LEFT TOP RIGHT BOTTOM` in field coordinates. The manifest records when the operator supplied the box.
 
+For the matching method and its uncertainty intervals, see [lift diagnostics](lift-diagnostics.md). For individual captures without a full trial, see [automatic registration](auto-registration.md).
+
 When there is a target, read both `raw-change.json` and `displacement.json`. Raw pixel changes can arise from lighting and a slight change in camera pose. The displacement check compares projected shapes across multiple thresholds. A removed silhouette provides evidence of a departure. Verify delivery to the unpowered nest separately and count the parts there. A tray observation cannot confirm which box received a part.
 
 ## Check the registration
@@ -36,3 +38,9 @@ The four black discs fit the projective transform. The eight short black ticks n
 In the December 6 trial, region 15 in the before frame contained one blue body with a projected colour footprint of about 6.9 × 2.1 mm. Its footprint cleared completely at the default contrast threshold. The 21 other substantial before regions each matched an after footprint. One small island inside a larger after footprint accounts for the extra segmented region. The maximum best-fit shift of the matched footprints was one rectified pixel (0.17 mm). All 4,237 pixels above threshold outside the target were within two pixels of visible foreground. Small edge and appearance changes explain why the strict raw-change screen still requested review.
 
 All eight check ticks were observed in each capture. Their maximum radial offset from nominal was 0.47 mm when rounded up; the largest change between corresponding before/after offsets was 0.49 mm when rounded up. These checks cover eight specific printed strokes. The photo sequence does not establish a bound for every lead tip. A 4 mm tool envelope was assumed for the projected clearance screen. It is an example width pending measurement of a physical head. Nest arrival was outside the frame.
+
+To open a numbered overlay on Windows, copy that single SVG out from PowerShell. Substitute your trial directory and Windows destination. Each exported overlay includes the corresponding photo.
+
+```powershell
+wsl -d Ubuntu -u root --cd /mnt/c/electronic_classifier --exec docker compose cp dev:/workspace/inbox/analysis/trial-01/results/before-screen.svg /mnt/c/electronic_classifier/before-screen.svg
+```

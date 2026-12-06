@@ -24,10 +24,10 @@ The before/after mask unions of the 21 matches contain 9,186 of the raw changes.
 
 | Before bounds `[left, top, right, bottom)` | Raw changes in mask union | Best shift `(dx, dy)` in px | Best mask IoU | Image-plane upper endpoint, mm |
 | --- | ---: | --- | ---: | ---: |
-| `[669, 522, 763, 592)` | 911 | `(−1, +1)` | 0.870 | 0.471 |
-| `[508, 782, 574, 862)` | 742 | `(−1, +1)` | 0.928 | 0.471 |
+| `[669, 522, 763, 592)` | 911 | `(−1, +1)` | 0.870 | 0.472 |
+| `[508, 782, 574, 862)` | 742 | `(−1, +1)` | 0.928 | 0.472 |
 | `[572, 936, 653, 1030)` | 714 | `(−1, +1)` | 0.964 | 0.609 |
-| `[680, 661, 781, 750)` | 638 | `(−1, +1)` | 0.973 | 0.471 |
+| `[680, 661, 781, 750)` | 638 | `(−1, +1)` | 0.973 | 0.472 |
 
 Widening the search from 10 to 30 mm per axis gave the same 21 matches and intervals. At primary thresholds of 24 and 40, the raw count was 12,818 and 7,786, respectively. The 24 run withheld six estimates when its lower sensitivity threshold of 16 changed the masks or weakened the match. The other 15 intervals stayed below 1.0 mm. The 40 run retained 21 estimates with upper endpoints at or below 0.570 mm.
 
@@ -49,7 +49,7 @@ Add `--search-mm 30`, `--threshold 24` or `--threshold 40` to reproduce the sens
 ## Interpret the displacement report
 
 1. The tool builds 8-connected foreground regions from the empty-to-loaded pair for each still. The default measurement minimum is 36 pixels per region. Raw counts include all pixels. Regions with bounds crossing the target box or touching the field edge are withheld from matching. If either foreground mask covers over one third of the tray at any tested threshold, the report retains the raw counts and withholds displacement estimates.
-2. The tool scores integer translations inside the search window by mask intersection over union (IoU). A match needs at least 0.75 IoU and a margin of 0.08 over competing source and destination matches. An accepted fit must stay clear of the search and field boundaries, preserve its association at thresholds eight levels below and above the primary setting, and have a median absolute max-channel RGB difference below the primary threshold on overlapping pixels. The report lists unmatched after regions and reports a null displacement for withheld estimates.
+2. The tool scores integer translations inside the search window by mask intersection over union (IoU). A match needs at least 0.75 IoU and a margin of 0.08 over competing source and destination matches. An accepted fit must stay clear of the search and field boundaries and preserve its association at thresholds eight levels below and above the primary setting, clipped to 1–255. A region at a sensitivity threshold must share at least 70% of the larger footprint's area with its primary-threshold counterpart. At the primary fit, the median absolute max-channel RGB difference on overlapping pixels must be below the primary threshold. The report lists unmatched after regions and reports a null displacement for withheld estimates.
 3. The distance interval spans the translation magnitudes within 0.03 IoU of the best fit at each tested threshold, expanded by one pixel per axis as a radial allowance of √2 px. It is a sensitivity interval for image-plane translation under this foreground model. Add `--registration-error-mm` only with an independently established radial inter-frame error bound. The tool expands the interval by that allowance and reports the comparison to the limit separately. The shared offset across foreground regions is descriptive and is never subtracted from the individual shifts.
 
 An `above_limit` result requires the lower endpoint to exceed the limit. `straddles_limit` and withheld estimates leave the question open. A whole-region fit can miss a rotation, an individual lead-tip shift, an occlusion, or displacement beyond the search window. The empty reference and rectification describe the paper plane. Raised features can shift in projection as viewpoint changes. The stills establish that the target footprint cleared at the recorded threshold. Destination arrival is a separate bench observation.
