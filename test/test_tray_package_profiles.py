@@ -123,7 +123,7 @@ class TrayPackageProfilesTest(unittest.TestCase):
         self.assertEqual(edge["status"], "review")
         self.assertNotIn("package_profile", edge)
         self.assertEqual(edge["reasons"],
-                         ["unresolved_body_count", "insufficient_projected_clearance"])
+                         ["outside_mixed_trial_profiles", "insufficient_projected_clearance"])
 
     def test_cli_mixed_overlay_and_axial_default(self):
         command = [sys.executable, str(TOOLS / "screen-tray.py"), str(self.empty), str(self.loaded),
