@@ -44,3 +44,11 @@ To open a numbered overlay on Windows, copy that single SVG out from PowerShell.
 ```powershell
 wsl -d Ubuntu -u root --cd /mnt/c/electronic_classifier --exec docker compose cp dev:/workspace/inbox/analysis/trial-01/results/before-screen.svg /mnt/c/electronic_classifier/before-screen.svg
 ```
+
+## Tweezers trial and pickup order
+
+The operator reported that 3 of 5 tweezer lifts left neighbouring components undisturbed. This is a disturbance count. The trial did not measure clearances for individual lifts, identify which footprints were attempted, or give a count of successful cup deliveries. It cannot establish a minimum safe spacing or compare tweezers with suction.
+
+The screen now suggests a single next action in `next_step`. Of the axial shapes already eligible for manual inspection, inspect the one with the largest projected gap first. Use a fresh registered image after any lift, tray movement or accidental drag. IDs and distances from the old frame expire. In the archived before frame, using the example 4 mm tool envelope, four regions cleared the existing screen. Region 5 ranked first at 8.67 mm. This ranking has yet to be verified in a pickup trial.
+
+If insufficient spacing blocks all candidates, the screen suggests redistributing and re-imaging the tray. Pass the count of consecutive unsuccessful redistributions via `--spread-attempts`. After two, it requests review. Other unresolved shapes also go to review. Two is an experimental stopping rule. Keep the tool withdrawn during redistribution. This workflow issues no motion commands.

@@ -84,6 +84,26 @@ def visible_arms(empty, loaded, box, body, threshold):
     return sorted(tips)
 
 
+def next_step(result, spread_attempts):
+    """Choose one observation to inspect; every physical action invalidates this frame."""
+    status = result["status"]
+    if status != "observed":
+        return {"action": "inspect_scene", "reason": status}
+    regions = result["regions"]
+    if not regions:
+        return {"action": "verify_empty_tray"}
+    eligible = [r for r in regions if r["status"] == "inspect_by_hand"]
+    if eligible:
+        first = max(eligible, key=lambda r: r["lower_bound_visible_gap_mm"])
+        return {"action": "inspect_one_by_hand", "region_id": first["id"],
+                "visible_gap_mm": first["lower_bound_visible_gap_mm"]}
+    if any("insufficient_projected_clearance" in r["reasons"] for r in regions):
+        if spread_attempts < 2:
+            return {"action": "spread_then_recapture", "attempt": spread_attempts + 1}
+        return {"action": "review_remaining", "reason": "spacing_retries_exhausted"}
+    return {"action": "review_remaining", "reason": "unresolved_shapes"}
+
+
 def screen(empty, loaded, threshold, tip_width_mm):
     scan = inspect(empty, loaded, threshold)
     if scan["status"] != "observed":
@@ -201,13 +221,18 @@ def main():
         "--threshold", type=int, choices=range(1, 256), default=32, metavar="1..255"
     )
     parser.add_argument("--overlay", type=Path, help="new standalone SVG with numbered outlines")
+    parser.add_argument("--spread-attempts", type=int, default=0,
+                        help="consecutive unsuccessful redistributions of this spread")
     args = parser.parse_args()
+    if args.spread_attempts < 0:
+        parser.error("Provide a nonnegative redistribution count.")
     if not math.isfinite(args.tool_width_mm) or args.tool_width_mm <= 0:
         parser.error("Provide a positive finite tool width.")
     try:
         result = screen(
             read_frame(args.empty), read_frame(args.loaded), args.threshold, args.tool_width_mm
         )
+        result["next_step"] = next_step(result, args.spread_attempts)
         if args.overlay:
             write_overlay(args.overlay, args.loaded, result)
     except (ValueError, OSError, subprocess.CalledProcessError) as error:
