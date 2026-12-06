@@ -34,6 +34,8 @@ The [Stage 1 parts list](PROCUREMENT.md) is enough to try the electrical classif
 4. Open [Probe check](http://127.0.0.1:5173/probe.html) in desktop Chrome or Edge. Clip a known resistor, enter its independently measured reference value, and choose **Measure over USB**. The Uno discharges the probe before and after the reading. After the result arrives, repeat with an unpolarized capacitor. Each measurement opens and closes the selected USB port. Servo outputs stay detached on reset and throughout a probe-only session.
 5. Repeat with the clips separated and shorted. Both cases should return a review reason. Reclip the same known parts several times to check contact repeatability. **Save readings** downloads the raw timed voltage ratios, reference values, fitted values and relative differences for later analysis. If a probe voltage fault occurs, keep actuator power off, disconnect USB and discharge and check the isolated part before handling it.
 
+Replay an exported USB probe log against independent references with the [bench-evidence scorer](firmware/PROBE-EVALUATION.md).
+
 ## Materials
 
 | Quantity | Item |
