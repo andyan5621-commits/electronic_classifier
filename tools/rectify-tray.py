@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Rectify a photo of tray-target.svg to its 160 × 200 mm field at 6 pixels/mm."""
 import argparse
+import json
 import math
 from pathlib import Path
 import subprocess
 import sys
 
+from tray_checkmarks import check_ticks
 from tray_fiducials import TOP_EDGES, detect_markers
 
 FIELD_MM = (160, 200)
@@ -31,7 +33,7 @@ def stored_size(photo):
     return tuple(map(int, size.split()))
 
 
-def rectify(photo, output, corners, *, top_edge=None):
+def rectify(photo, output, corners, *, top_edge=None, check_marks=False):
     width, height = stored_size(photo)
     if corners is None:
         corners = detect_markers(photo, (width, height), MARKS_MM, top_edge)
@@ -54,8 +56,12 @@ def rectify(photo, output, corners, *, top_edge=None):
         ["convert", str(photo.resolve()), "+repage", "-alpha", "off", "-colorspace", "sRGB",
          "-define", f"distort:viewport={viewport}", "-distort", "Perspective",
          " ".join(controls), "+repage", "-strip", "png:-"])
+    report = None
+    if check_marks:
+        report = dict(corners_px=corners, ticks=check_ticks(photo, (width,height), corners))
     with output.open("xb") as file:
         file.write(encoded)
+    return report
 
 
 def main():
@@ -67,6 +73,7 @@ def main():
     parser.add_argument("--auto", action="store_true", help="detect the four printed black discs")
     parser.add_argument("--top-edge", choices=TOP_EDGES,
                         help="which edge of the stored image faces the printed heading (required with --auto)")
+    parser.add_argument("--check-marks", action="store_true", help="report corner-tick offsets as JSON")
     args = parser.parse_args()
     if args.output.suffix.lower() != ".png":
         parser.error("Choose a PNG output path.")
@@ -76,7 +83,10 @@ def main():
     elif len(args.corners) != 4 or args.top_edge is not None:
         parser.error("Supply four manual X,Y pairs or use --auto with --top-edge.")
     try:
-        rectify(args.photo, args.output, args.corners or None, top_edge=args.top_edge)
+        report = rectify(args.photo, args.output, args.corners or None, top_edge=args.top_edge,
+                         check_marks=args.check_marks)
+        if report is not None:
+            print(json.dumps(report,indent=2))
     except (ValueError, OSError, subprocess.CalledProcessError) as error:
         sys.exit(f"Tray rectification failed: {error}")
 
